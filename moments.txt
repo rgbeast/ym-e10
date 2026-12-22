@@ -1,0 +1,5 @@
+d=0: moments 0..0 identical, eps=1/2, separating form negative: PASS
+d=1: moments 0..1 identical, eps=1/12, separating form negative: PASS
+d=3: moments 0..3 identical, eps=21/9568, separating form negative: PASS
+d=7: moments 0..7 identical, eps=468503/513080805248, separating form negative: PASS
+d=15: moments 0..15 identical, eps=11980308838975139739706504875/119958974784038878193812351415734048357888, separating form negative: PASS

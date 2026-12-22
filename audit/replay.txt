@@ -1,0 +1,5 @@
+Lean (version 4.32.0, x86_64-unknown-linux-gnu, commit 8c9756b28d64dab099da31a4c09229a9e6a2ef35, Release)
+fae039348e28dbfe759c969f9081c4b25a8084b29071177b415c3c5ca11a61a9  Audit.lean
+33021f16fddd15d8d22e157c7b445e42af10b746692d341a497ef50b94cdd99b  Audit.olean
+replaying Audit
+Kernel replay completed with LD_PRELOAD unset.

@@ -1,0 +1,9 @@
+R=8, source=1, near-far=81/2207, square=63/2207
+  exact projection checks: 16 steps, squared residual ratio 6.71935e-10
+R=8, source=2, near-far=-81/2207, square=63/2207
+  exact projection checks: 16 steps, squared residual ratio 3.77159e-08
+R=9, source=1, near-far=4/107, square=3/107
+  exact projection checks: 24 steps, squared residual ratio 1.74551e-07
+R=9, source=2, near-far=-1/214, square=1/214
+  exact projection checks: 24 steps, squared residual ratio 5.18941e-05
+Three Laguerre sum identities verified by integer interpolation.

@@ -1,0 +1,12 @@
+period 18 radius 0 squares and curvature counts (15, 8)
+period 18 radius 2 squares and curvature counts (7, 4)
+period 19 radius 0 squares and curvature counts (16, 8)
+period 19 radius 2 squares and curvature counts (8, 4)
+period 40 radius 0 squares and curvature counts (37, 19)
+period 40 radius 2 squares and curvature counts (29, 15)
+period 41 radius 0 squares and curvature counts (38, 19)
+period 41 radius 2 squares and curvature counts (30, 15)
+period 16 fixed 0.40001952743604763 midpoint 0.05555555555555555
+period 32 fixed 0.49230769233590754 midpoint 0.003875968992248062
+period 64 fixed 0.49996948428440646 midpoint 1.5258323415423113e-05
+period 128 fixed 0.4999999995343387 midpoint 2.328306435454494e-10

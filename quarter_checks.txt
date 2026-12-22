@@ -1,0 +1,7 @@
+Two levels, ratios including 2, exact deficit: 1172/4097
+n = 0   quotient (rounded): 0.138888889
+n = 1   quotient (rounded): 0.207772471
+n = 4   quotient (rounded): 0.235882530
+n = 16   quotient (rounded): 0.246189186
+n = 64   quotient (rounded): 0.249029387
+n = 256   quotient (rounded): 0.249756231

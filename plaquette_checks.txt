@@ -1,0 +1,3 @@
+single action second derivative at beta=1 6 squared norm 1
+flat action second derivative at beta=1 5034 squared norm 848
+mixed action second derivative at beta=1 485 squared norm 994

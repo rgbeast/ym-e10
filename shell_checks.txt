@@ -1,0 +1,5 @@
+F(2), F(3), F(4) = [3.04207119536, 0.158139197808, 0.0171340958547]
+depth 1 edge 0.5 weights [0.84292655197, 1.27477321676, 0.644968721168] residual < 1e-45
+depth 4 edge 0.0625 weights [0.828715969893, 1.32171815117, 0.579034245167] residual < 1e-45
+depth 12 edge 0.000244140625 weights [0.827784789376, 1.32515919279, 0.574140839869] residual < 1e-45
+Finite tails only. The infinite tail is treated in the proof.

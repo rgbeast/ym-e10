@@ -1,0 +1,26 @@
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+Geometry.lean.orig: OK
+Wightman.lean.orig: OK
+WilsonLattice.lean.orig: OK
+FreeFields.lean.orig: OK
+CorrelationHierarchy.lean.orig: OK
+VacuumReconstruction.lean.orig: OK
+LatticeFields.lean.orig: OK
+Phases.lean.orig: OK
+YangMills/Geometry.lean:67:17: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+
+Hint: Replace the deprecated name:
+  m̵e̵m̵_̵s̵e̵t̵O̵f̵_̵e̵q̵m̲e̲m̲_̲o̲f̲P̲r̲e̲d̲_̲e̲q̲
+'SpectralTransfer.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralTransfer.wilsonClosure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralTransfer.quarterTransfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralTransfer.mirrorLoss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralTransfer.partialLoss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralTransfer.foldedTilt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralTransfer.nestedBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralTransfer.gateWitness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralTransfer.selectWilson' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralTransfer.trainLimit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralTransfer.trainViolation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralTransfer.trainComparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralTransfer.selectedTimeBound' depends on axioms: [propext, Classical.choice, Quot.sound]

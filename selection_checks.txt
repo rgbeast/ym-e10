@@ -1,0 +1,9 @@
+Mixed plateau for X: 1/48
+Initial mixed signed form: -1/960
+Selected signed form: 1/128
+Two-gate train limit: 232022741/421748490240
+L = 6 signed form 0.000732934644628, absolute error 0.0001828
+L = 10 signed form 0.000552341967277, absolute error 2.197e-06
+L = 20 signed form 0.000550145974363, absolute error 1.169e-09
+L = 40 signed form 0.000550144805185, absolute error 6.498e-16
+sympy 1.14.0

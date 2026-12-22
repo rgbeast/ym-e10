@@ -1,0 +1,642 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[margin=27mm]{geometry}
+\usepackage{xcolor,hyperref}
+\definecolor{ink}{HTML}{114F67}
+\hypersetup{colorlinks=true,urlcolor=ink,linkcolor=ink,pdftitle={Selecting a vacuum from mixed Wilson time pairings}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\spc}{\operatorname{spec}}
+\newcommand{\Om}{\Omega}
+\newcommand{\mx}{\mathrm{mix}}
+\newcommand{\src}[2]{\href{https://raw.githubusercontent.com/yang-mills-group/OpenAI-YM-20261104/c1bb5a5566b2bad9d593980d470439f815895317/lean/YangMills/#1.lean}{\texttt{#2}}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\allowdisplaybreaks
+\begin{document}
+{\color{ink}\small PHYSICS COMMONS \quad PC-141 \quad / \quad YM-E10 \hfill Research draft, 22 December 2026}
+
+{\LARGE\bfseries Selecting a vacuum from mixed Wilson time pairings\par}
+{\large Local representatives and comparison for every energy projection\par}
+
+\textbf{Question.} What is actually lost when a decay estimate is available only before vacuum selection? A character may have probability zero, and centering by the mixed mean may leave a nonzero plateau. We construct mixed representatives for the centered time pairings of that very character. The construction works even for a continuous phase law. It also identifies exactly the extra assertion made by a bound on ordinary mixed covariances.
+
+\textbf{Short route.} For the transfer of a supplied decay bound alone, read Sections 1--3 and the section on decay and centering. The intervening construction gives simultaneous comparison for arbitrary spectral windows.
+
+\textbf{Scope.} The appendices include the needed reconstruction, density and decay arguments from our longer companion manuscript. The transfer proved below requires no positive spectral gap, trace purity or classification of the characters. A positive exponential estimate, if supplied on the mixed side, is transferred with the same exponent. The construction of such an exponent is a separate question. No conventional matching or new existence result is assumed proved here.
+
+\section{Statement on the given family}
+Fix any admitted group, a November matching run, the requested period sequence and the \emph{same} specified refinement. Work with its compact metric character space $X$, probability $\nu$, selected point $x_*$, Wightman spaces $\mathcal H_x$, time generators $H_x$ and vacua $\Om_x$. Write $\mathcal K_x=\Om_x^\perp$. The transfer estimates hold for any $x_*$ in the space. Statements using the trace normalization or the identification with $T$ below refer specifically to $x_*=T.\mathrm{selected}$. The field and vacuum identification for the designated point is the equality in \src{VacuumReconstruction}{Phases.selectedTheory} and \texttt{selectedTube}. If a field identification uses a unitary intertwining fields, vacuum and translations on that same refinement, all the identities transport by that unitary.
+
+Let $O$ be any relatively compact open box at positive Euclidean times and fix $h>0$. Use rational sites of strictly increasing time in $O$ and basis tokens of the finite grades. This countable list, with the empty word, is written $(W_j)$. Fix the OS reflection $\theta$ acting by time reflection, including coefficient conjugation and reversal. Write $S$ for the unselected table, $S_x$ for the table at $x$, $V$ and $V_x$ for the positive-word vectors and $m_x(A)=S_x(A)$. Let $\mathcal H$ be the completion for the mixed Gram kernel $S((\theta A)B)$ after quotienting nulls. Denote the time semigroup by $e^{-tH}$ and put
+\[
+ \mathcal D=(\ker H)^\perp,\qquad
+ v_x(A)=V_x(A)-m_x(A)\Om_x,\quad F_j=W_j-\tau_hW_j .
+\]
+Here $\tau_h$ increases every time by $h$. The $F_j$ already have zero mean in every phase. We use the notation $S((\theta A)\tau_t B)$ with the parentheses referring to a concatenated word, including finite sums.
+
+\begin{theorem}[Mixed-to-vacuum transfer]\label{direct}
+For each $t\ge0$, with the supremum taken over finite linear combinations $F$ of the $F_j$ with nonzero mixed norm,
+\[
+ \boxed{\displaystyle
+ \sup_F\frac{S((\theta F)\tau_t F)}{S((\theta F)F)}
+  =\sup_{x\in X}\big\|e^{-tH_x}\big|_{\mathcal K_x}\big\|
+  \ \ge\ \big\|e^{-tH_{x_*}}\big|_{\mathcal K_{x_*}}\big\| .}
+\]
+On individual tests $F=A-\tau_h A$ both the mixed and all phase pairings decay at least as $O_A((1+t)^{-2})$. If the mixed readings on each $F_j$ admit a common exponential rate $\delta>0$, even with separate prefactors, then
+\[
+ 0\le \ip{v}{e^{-tH_{x_*}}v}\le e^{-\delta t}\|v\|^2
+ \qquad(v\in\mathcal K_{x_*},\ t\ge0).
+\]
+\end{theorem}
+The left-hand side of the boxed identity uses only the mixed table. The comparison it gives for the selected phase has constant one, without dividing by the probability of that phase. The proof of the transfer is in Sections 3 and 8. The upper estimate of the mixed quotient by the phase supremum follows immediately by integration of the individual Gram pairings. The quotient has a nonempty test set by the nonzero selected trace in Section 9, local totality, full support and continuity. For a common decaying bound on each original centered word expressed entirely through mixed readings see \eqref{normalized}. The statement for individual tests does not give the same decay for the supremum over all normalized vectors.
+
+\begin{theorem}\label{selection}
+On the above family the following assertions hold.
+\begin{enumerate}
+\item The mixed Gram realization is unitarily onto
+$\int_X^\oplus\mathcal H_x\,d\nu(x)$ by $V(A)\mapsto(V_x(A))_x$.
+The invariant subspace corresponds exactly to $L^2(X,\nu)\Om_x$ and $\mathcal D$ to $\int_X^\oplus\mathcal K_x\,d\nu$. The local $F_j$ span densely in $\mathcal D$.
+\item For each finite list $A_i$ of positive words and $\varepsilon>0$ there are finite linear combinations $B_i$ of the $F_j$ such that, simultaneously for all bounded Borel functions $b$ with $|b|\le1$,
+\[
+ \left|\ip{V(B_i)}{b(H)V(B_l)}
+       -\ip{v_{x_*}(A_i)}{b(H_{x_*})v_{x_*}(A_l)}\right|<\varepsilon .
+\]
+The assertion holds for compact smooth positive tests supported on separated sites, including time ties, and arbitrary vectors in $\mathcal K_{x_*}$. For general vectors use the centered assertion and add their vacuum coefficients times the empty word. Thus the same approximants work for every $t\ge0$ and every energy projection.
+\item There is also a single complex linear isometry $J:\mathcal K_{x_*}\to\mathcal D$ such that
+$b(H)J=Jb(H_{x_*})$ on the complement for every bounded Borel $b$. For each finite list of words and each $\varepsilon>0$, for every sufficiently large $n$ one can choose such a $J$ whose images of the centered list are within $\varepsilon$ of the corresponding phase-localized sections at index $n$ in Section \ref{localize}. The choice can depend on the list, tolerance and index.
+\end{enumerate}
+\end{theorem}
+The isometry in part 3 concerns time translations. It is not asserted to intertwine spatial momentum or the multiplication of fields. The tests in part 2 are constructed using the actual labelled vectors. No relabelling of the selected fields is involved.
+
+\section{Inputs and the complete domain}
+For a concrete choice, present the specified compact group faithfully as a unitary matrix group. Such a presentation exists by the compact Lie group representation theorem. One way to see finiteness is to choose finitely many Peter--Weyl representations whose differentials have common kernel zero, by separation on one-parameter subgroups and finite dimensionality. Their common group kernel is compact discrete and hence finite. Add finitely many representations separating its remaining elements from the identity. Keep this image, including its global form, fixed in the action.
+
+For the resulting \texttt{GaugeGroup} $G$ with simple Lie algebra and simplicity proof $p$, take exactly the run
+$\texttt{WilsonProof.publishedRun}\ G\ p$
+in the \href{https://github.com/yang-mills-group/OpenAI-YM-20261104/blob/c1bb5a5566b2bad9d593980d470439f815895317/lean/Comparators/Matching/Solution.lean}{November matching theorem}. The \href{https://github.com/yang-mills-group/OpenAI-YM-20261104/blob/c1bb5a5566b2bad9d593980d470439f815895317/lean/YangMills/WilsonProof/Construction.lean}{construction of its matching witness} uses the published lattice and kernels on that run. Use the identity period-index sequence for definiteness, or the period-index sequence of the field identification if specified. Take the indices and hierarchy supplied by \texttt{run.refine} for that sequence. The field \src{PerturbativeMatching}{MatchedRefinement.continuum} and the theorem \texttt{MatchedRun.realizes} refer to precisely that choice. We use the mathematical content of the submitted theorem as an external input. We never replace a chosen refinement by one from another existence statement. The proof below works for every such choice and uses no hypothesis of simple connectedness.
+
+The field \src{Existence}{ContinuumLimit.reconstruction} supplies full support, the mixture identity and continuity for every separated reading through \src{CorrelationHierarchy}{Hierarchy.Reconstructed}. The adjoint and filtration come from \texttt{adjoints} and \texttt{fieldSpace}. Signature moments and the actual phases come from \texttt{phaseCorrelations} and \texttt{vacuumSectors}. In particular the adjoint on every character is the same. The adjoint reverses products by repeated use of W1. Applying the adjoint identity twice gives the original smeared operator by density of the common domain, and hence the original label by faithfulness. The lattice token is \src{LatticeFields}{WilsonData.starToken} under the time mirror. Ordinary complex conjugation alone would miss the index reflection.
+
+By Lemma \ref{vectors} and Appendix \ref{local} the above countable words are total by linear span in every phase and in $\mathcal H$, their expectations separate $X$, and
+\[
+ \ip{V_x(A)}{e^{-tH_x}V_x(B)}=S_x((\theta A)\tau_tB).
+\]
+This uses the ordered tube boundary and W1 cyclic domain of the given theory, rather than a postulated identification of two Hamiltonians. For separated configurations with coincident times, approach through strict orders and use the continuous Gram kernel, including all crossed approximants. The two copies are separated by reflection, so only coincidences within each individual word must be excluded. Phasewise smoothness and permutation symmetry give a unique norm limit independent of the approach. The same construction works in the mixed norm. For a compact set of separated positive configurations, $\int\|V_x(A)\|^2\,d\nu$ is bounded there by continuity of the mixed diagonal. Cauchy--Schwarz in the fibers and in the phase variable therefore gives Fubini for every compact test on that set. Pointwise phase measurability and continuity in sites imply joint measurability of the kernels by countable site approximation. This proves the pairing identity after smearing. For a general smear one may also first approximate its vector in the selected norm by strict words. These statements require no definition at a coincident spacetime diagonal.
+
+For later use, all strict words give continuous sections in the field of Hilbert spaces defined by $(V_x(W_j))$. Indeed the crossed kernels and squared norms are continuous in $x$. At any point of $X$ approximate in its fiber by the countable span, which by continuity works in a neighborhood. A finite partition of unity gives uniform approximation by continuous scalar combinations. The same is true for each separated word with ties by exactly this argument. Compact smears with a fixed strict time ordering have the same property by Appendix \ref{local}. The construction of the measurable field can be made explicitly by Gram--Schmidt on the countable list, putting zero at a dependent step. Its coefficients are Borel because the Gram entries are continuous and division is restricted to nonzero residuals.
+
+\paragraph{A check of separation using integer shifts only.}
+The unrestricted family of separated positive-time words already separates by a consequence of \texttt{Law.trains}. For separated words $U,W$ and an integer $k\ge0$, a train of two slots $(\theta U,\tau_k W)$ at spacing $n$ is the train $(\theta U,W)$ at spacing $k+n$. Writing $f_W(x)=S_x(W)$, the two limits therefore give
+\[
+ \int \overline{f_U}(f_{\tau_kW}-f_W)\,d\nu=0 .
+\]
+Use $U=\tau_k W$ and $U=W$ and subtract to get a zero squared norm. Continuity and full support give equality at every character. Since a finite word can always be moved to positive times by some integer, agreement on all positive-time words implies agreement on the original separating family. The restriction to the small rational box uses the additional analytic argument in Appendix \ref{local}.
+
+\paragraph{Joint regularity across time ties.}
+To verify continuity of the smeared phase readings even for compact supports meeting time ties, we supply a uniform argument. For a boost in any spatial direction the infinitesimal label matrix in each finite grade is continuous in $x$. In fact choose a basis of the grade. At a fixed character, test an unknown grade label in one slot between two compactly smeared polynomial word vectors, with a compact test in that slot. These linear functionals separate the grade: faithfulness, injectivity, W1 cyclicity and density imply separation first with Schwartz tests, and compact tests suffice by the boundary continuity and cutoff approximation. Thus finitely many rows give an invertible square matrix there. All its entries are continuous in the character by \texttt{Phases.characterContinuity}. Apply those rows to each infinitesimal label derivative. By \texttt{ContinuedStress.implements} the answers are the matrix elements of a commutator with the fixed smeared stress charge minus the fixed test-derivative term. All these are again continuous. Invert locally and cover the compact character space. This proves the assertion, including boundedness. The grade-zero-dimensional case is empty.
+
+Write $M_x$ for this generator on each required grade. W2 and differentiability give label action $\exp(uM_x)$ for real rapidity $u$. In the ordered tube, real boost covariance follows by Fourier transformation of the boundary as in Appendix \ref{local}. At strictly time-ordered Euclidean points, continuation for small imaginary rapidity $i\alpha$ gives the Euclidean rotation in the time and chosen space plane, accompanied by $\exp(i\alpha M_x)$ on the labels. Only an infinitesimal rotation is needed here: the imaginary differences stay strictly forward in a neighborhood of rapidity zero. Differentiating gives the rotation differential identity at every strict configuration, using permutation symmetry for other orders. For each fixed character this is an identity of smooth functions on the entire separated set by \texttt{Hierarchy.Reconstructed.smooth} and density of strict configurations. Consequently it integrates along the whole rotation path even when insertion heights cross. The configurations remain separated throughout.
+
+For each separated configuration a small rotation of this form makes the times distinct. Choose a direction with nonzero projection on every relative spatial vector belonging to a time tie, then an angle small enough to preserve the other strict inequalities. This same rotation works on a neighborhood, with a fixed resulting order. The strict estimates of Appendix \ref{local} there and continuity of the finite label matrices show joint continuity in sites and character in the original neighborhood, with uniform bounds on site derivatives of each order on compact separated sets. A finite covering completes the argument. In particular integration over an arbitrary compact separated smear commutes with phase averaging, and the resulting sections are continuous, without any nonzero lower bound on differences of times. The same estimates on the reflected two-word kernel give all vector site derivatives in norm with uniform bounds by the difference quotient argument of Appendix \ref{local}.
+
+\section{A finite witness of failure, directly from the train identity}\label{gate}
+This shorter independent proof of the sign transfer needs neither the boost argument nor energy multiplicities. It explains how a violation in a single character would produce a violation by a finite mixed test. It applies in particular to the three-time pressure inequality and to the one-time bound on differences.
+
+Take $A$ a finite positive strict word combination and $F=A-\tau_h A$. For finitely many $t_j\ge0$ and real $c_j$, set
+\[
+ f(x)=\sum_j c_j S_x((\theta F)\tau_{t_j}F).
+\]
+It is real by the Gram identity, continuous by separated character continuity, and a finite real linear combination of real and imaginary parts of individual readings. Suppose $f(x_0)>0$ for some character. Choose $e>0$ small enough that $1+ef\ge0$ everywhere by compactness. For $z$ in the range of $f$ and any integer $n\ge0$,
+\[
+ (1+ez)^{2n} z\ \ge\ z+n e(\max(z,0))^2 .
+\]
+For $z\le0$ use $0\le1+ez\le1$, and for positive $z$ use the binomial inequality. The integral of the last square is strictly positive by full support. Hence for some finite $n$,
+\begin{equation}\label{positive}
+ \int_X (1+ef(x))^{2n}f(x)\,d\nu(x)>0 .
+\end{equation}
+This step and its specialization to the actual hierarchy are checked in \texttt{Selector.lean}, theorems \texttt{gateWitness} and \texttt{selectWilson}. In \texttt{Trains.lean}, \texttt{trainLimit} proves convergence of finite weighted sums using \texttt{Law.trains}, \texttt{trainViolation} proves eventual positivity for the specified slot readings, and \texttt{trainComparison} proves the signed implication for sums of trains with the indicated factorization and eventual sign. The realization of these slot identities and signs by actual word products below is a written argument.
+
+There is a fixed finite linear combination $P$ of separated words with $S_x(P)=1+ef(x)$ for all $x$. Use the displayed expression for $f$, adjoining the empty word. Translate the compound words individually into positive times, which preserves their readings. Set
+\[
+ A_L=A\,(\tau_L P)\,(\tau_{2L}P)\cdots(\tau_{nL}P),
+ \qquad F_L=A_L-\tau_h A_L .
+\]
+At each fixed $n$ and sufficiently large integer $L$ all the clusters are disjoint. We claim
+\[
+ \lim_{L\to\infty}\sum_j c_j S((\theta F_L)\tau_{t_j}F_L)
+ =\int_X(1+ef(x))^{2n}f(x)\,d\nu(x).
+\]
+Expand all finite sums. In a term with bra and ket displacements $u,v\in\{0,h\}$ the center is $(\theta\tau_u A)\tau_{t_j+v}A$. At the $n$ negative train positions one has reflected copies of $P$ shifted by $-u$ inside their respective slots, and at the $n$ positive positions copies shifted by $t_j+v$. These fixed offsets do not change the character readings of the outer clusters. Translate the whole list by $nL$ and apply \texttt{Law.trains} to the $2n+1$ slots. The negative slots give conjugate factors, the positive slots ordinary factors. The four central terms with their signs recombine to give $f$. This proves the claim, including for $n=0$.
+
+By \eqref{positive} there is a \emph{finite} $L$ with strict positive mixed form on $F_L$. Even if the original probes were restricted to the box $O$, approximate $V(A_L)$ by finite local span vectors there, then apply $I-e^{-hH}$. The finite form is continuous by contraction, so a strict violation persists for one local difference combination. Compact positive mollification preserves it as well. For this fixed test the strict sign persists for all sufficiently large selected periods and then all sufficiently fine meshes by the two ordered limits. There was no need to implement an infinite train at a finite cutoff.
+
+In particular a mixed nonpositivity bound on the local difference span holds for all differences at every character. Density extends it to the full vacuum complement. For bounds on the entire mixed span one can also use $F=A$ and $F_L=A_L$ in the proof. This gives an explicit finite obstruction even for a signed comparison whose pointwise sign cannot be inferred from its average alone.
+
+\paragraph{Lean interface.}
+For \texttt{selectedTimeBound} (namespace \texttt{SpectralTransfer}), take the operator to be the physical $e^{-tH_{x_*}/2}$ and $f$ to be the signed reading at $t$ minus $b(t)$ times that at zero. Its real part is a \texttt{Reading} by expanding the fixed finite word products. In \texttt{CertifiedForm} the first finite index ranges over the choices of time, displacements, and terms in the central word pair. Its sign and coefficient go into the central slot. The second finite index ranges over the terms of $P$, including the empty word. Use conjugated coefficients at adjoint slots and pad any shorter sum by zeros. These two sizes depend on the original test, independently of $n$ and $e$. The expansion above proves the required product identity. The eventual mixed sign follows by applying the mixed bound to $F_L$, extending from the local box by continuity. The Gram identity gives \texttt{realize}, since the squared norm after the half-step is the time-$t$ pairing. The index of the vector family runs over the whole linear span of local differences. Its range is dense on the complement by Appendix \ref{local} and $\overline{\operatorname{ran}(I-e^{-hH_{x_*}})}=\mathcal K_{x_*}$. The Lean conclusion is the bound with unchanged $b(t)$ on this closure. This describes the earlier modular proof. A second Lean proof, \texttt{continuumSamples}, derives the exponential transfer directly from the November continuum data and the mixed bound by Appendix~\ref{directband}. It uses the given joint spectral measure. In particular, it requires no extra operator realization or density hypothesis. The equality of optimal bounds is \texttt{continuumOptimum}, and the estimate for a single strict word is \texttt{individualRate}.
+
+\paragraph{A zero-probability phase check.}
+Consider a diagnostic family of stationary reversible two-state chains indexed by $y$ uniform on $[0,1/2]$. Let the spin $\sigma$ take the two roots of $\sigma^2=1+\sigma$ with probabilities giving mean zero. At each step retain the spin with probability $y$ and otherwise redraw independently. In the orthonormal basis $1,\sigma$ the transfer is $\operatorname{diag}(1,y)$. Write $X_j=y+\sigma_j$, $A=X_1$, $F=X_1-X_2$, and compare time one with $3/8$ times time zero on $F$. The signed reading and its uniform average are
+\[
+ f(y)=y^2(1-y)^2(y-3/8),\qquad \int f\,d\nu=-1/960.
+\]
+At the selected point $y=1/2$ the value is $1/128>0$. The original mixed covariance of $X$ has plateau $1/48$. For the amplification use
+\[
+ P=1+32(X_{-1}-X_{-2})\big[X_2-X_3-\tfrac38(X_1-X_2)\big]+X_0-X_1 .
+\]
+The added difference has zero phase mean and test a finite-spacing correction. With two copies of $P$ at distances $L,2L$ the limiting signed form is
+$\int f(1+32f)^4d\nu=232022741/421748490240>0$.
+The script \texttt{selection\_checks.py} computes the finite-spacing form with rational polynomials, including the shift of the entire word, and checks an absolute error below $10^{-12}$ at $L=40$. This example tests the selection argument and does not model Yang--Mills dynamics.
+
+\section{A distant word multiplies by a phase expectation}
+The Gram integral gives an isometry from $\mathcal H$ into the direct integral. Let $\mathcal M$ denote its closed range. Fix positive strict words $A,B$. The following convergence is in the norm of the direct integral:
+\begin{equation}\label{mult}
+ V_x(B\,\tau_L A)\ \longrightarrow\ m_x(A)V_x(B)
+ \qquad (L\to\infty,\ L\in\mathbb N).
+\end{equation}
+To see weak convergence, pair at phase $x$ with $V_x(C)$. The prefix $(\theta C)B$ is separated. Translate it to strictly negative times by a fixed amount $r$ and reflect it to get a positive word $P$. The pair is
+\[
+ \ip{V_x(P)}{e^{-(L-r)H_x}V_x(A)}
+ \ \longrightarrow\ S_x((\theta C)B)m_x(A).
+\]
+Translation covariance follows from the phase tube or the common real translations of its boundary. The projection at energy zero is the vacuum line by W0 and the forward cone. The pair is bounded uniformly in $x,L$ by the product of two continuous norms on compact $X$. We can multiply the test section by any bounded measurable scalar and integrate. Such sections span densely by the measurable field construction.
+
+The squared norms on the left are the mixed readings of the three clusters
+\[
+   \tau_{-L}\theta A,\qquad (\theta B)B,\qquad \tau_L A .
+\]
+Translate by $L$ and use \src{Phases}{ObservablePhases.Law.trains} with adjunction on the first cluster. The limit is
+$\int_X |m_x(A)|^2\|V_x(B)\|^2\,d\nu$.
+This both supplies the boundedness needed for weak convergence on the whole space and identifies the norm of the weak limit. Therefore \eqref{mult} holds. In particular we did not assume a uniform bound for products of unsmeared fields on the varying Hilbert spaces.
+
+Thus $\mathcal M$ is stable under multiplication by $m_x(A)$, by boundedness and closure. It is stable under the conjugate as well, using the positive translate of $\theta A$. These functions separate characters, so their unital algebra is uniformly dense in $C(X)$ by Stone--Weierstrass. Continuous scalar multiples of the countable sections span densely in the direct integral by regularity of $\nu$ and boundedness of the individual sections. This proves surjectivity. Time translations act fiberwise on a dense set and hence everywhere. Their invariant space is as claimed, by applying the time-one operator and using the phase kernels at zero. The range of $I-e^{-hH}$ is dense in $\mathcal D$ by self-adjointness. Applying it to the total local list proves part 1.
+
+\paragraph{An explicit sequence concentrating on a specified point.}
+Rescale $m_x(W_j)$ to functions $z_j$ of modulus at most one by division by $1+\sup_X|m_x(W_j)|$. The latter supremum is recovered by roots of the even moments using full support and the train identity. Let
+\[
+ a_n(x)=1-\tfrac14\sum_{j=1}^n2^{-j}|z_j(x)-z_j(x_*)|^2,\qquad
+ r_n=a_n^n/\|a_n^n\|_{L^2(\nu)} .
+\]
+These are normalized polynomials in the signatures and conjugates. Each denominator is positive. The uniform limit $a$ of $a_n$ is in $[0,1]$ and equals one exactly at $x_*$. Outside any neighborhood of $x_*$ the $a_n$ are eventually bounded by some $b<1$. In a smaller open neighborhood $a_n\ge a>b'$ for some $b'>b$. Full support and comparison of the two powers prove $r_n^2\,d\nu\Rightarrow\delta_{x_*}$. The specified signature is the only point selection input. If it is not designated, a probability law of signatures alone has no general rule for choosing among its points.
+
+\section{Continuity for arbitrary energy windows}\label{tv}
+We prove more than convergence of Laplace transforms. For continuous sections $v,w$ as above, put
+\[
+ \mu_x^{v,w}(B)=\ip{v_x}{1_B(H_x)w_x}.
+\]
+Then $x\mapsto\mu_x^{v,w}$ is continuous in total variation. After removal of the vacuum atom these measures are absolutely continuous in energy. We give the details because the conclusion for \emph{all} windows would not follow from weak convergence.
+
+\paragraph{Uniform continuity for boosts on the test sections.}
+First take a finite product $B$ of compactly smeared real-time fields. For a fixed one-parameter boost $\Lambda(u)$ the vectors $U_x(\Lambda(u))B\Om_x$ are differentiable at zero by W2, \src{VacuumReconstruction}{ContinuedStress.implements} and the finite grades. Indeed the transformed tests are smooth in the Schwartz topology, the transformed labels have derivatives in their grades, and joint test continuity into Hilbert space follows by the squared-norm formula of Appendix \ref{power}. Choose a single real compact time bump of integral one and a spatial cutoff equal to one on a ball large enough for all the test supports and the whole bump window. The axiom, with zero translation velocity, gives the vector derivative
+\[
+ i[Q_x,B]\Om_x,
+\]
+where $Q_x$ is the stress tensor smeared with the boost velocity times those cutoffs. The test derivative is minus the divergence of the velocity times the test, as the boost generator has trace zero. The product rule uses only the common polynomial domain. The labels and tests in this commutator expansion are fixed across $X$, even if the infinitesimal label matrices were initially given phase by phase. Its squared norm is continuous by \texttt{Phases.characterContinuity} on the joint Wightman boundaries. Thus the derivative is uniformly bounded. By the group law and unitarity the same bound applies along the orbit. This gives uniform continuity at zero for these sections.
+
+Each strict Euclidean word has a phase-independent joint Schwartz representative by Appendix \ref{power}, Step 1. Approximation by sums of compact product tests works uniformly over $X$ by equicontinuity of the joint boundary distributions and the squared-norm formula. Hence the preceding uniform continuity extends to strict words by unitarity, and to continuous sections by the partition of unity argument. The vacuum and its orthogonal projection are boost invariant. In particular this reasoning does not presume joint continuity of the choices of label actions in the character.
+
+\paragraph{Smoothing the energy marginal.}
+It suffices by polarization to consider $v=w$, centered by subtracting the continuous vacuum coefficient. Write $\sigma_x$ for its joint energy-momentum measure. These finite measures vary weakly continuously. Indeed for strict words the real translation coefficients are continuous in $x$ by the joint Schwartz representatives and boundary continuity. The vacuum section has the same property, and uniform approximation extends it to every continuous section. Fourier uniqueness and the continuity theorem for characteristic functions give the assertion, normalizing by the mass when nonzero. At zero mass use the converging norms. No $\sigma_x$ charges the origin.
+
+Let $\rho$ be a smooth probability density supported in a small interval around rapidity zero for a boost along axis one. Average the energy distributions of $U_x(\Lambda(u))v_x$ with weight $\rho(u)$. They differ from the original distribution in total variation by at most
+\[
+ 2\sup_x\|v_x\|\sup_{x\in X,\,u\in\supp\rho}\|(U_x(\Lambda(u))-I)v_x\|,
+\]
+where the joint supremum is over $x\in X$ and $u$ in the support. This follows by testing against all Borel multipliers bounded by one. By translation covariance the averaged distribution is
+$\int k_p\,d\sigma_x(p)$, where $k_p$ is the pushforward of $\rho(u)\,du$ by
+\[
+ u\longmapsto p^0\cosh u+p^1\sinh u .
+\]
+The opposite sign convention is equivalent by reversing the boost. For each nonzero forward $p$ the derivative has at most one zero. In particular $k_p$ has an $L^1$ density, and depends continuously on $p$ in that norm away from the origin. To check continuity at a given $p$, discard a neighborhood of any critical parameter with arbitrarily small $\rho$ mass. Use smooth cutoffs in the remaining monotone intervals. On their compact supports the derivatives stay bounded away from zero for nearby momenta, so the inverse substitution formula and dominated convergence give $L^1$ convergence. The discarded mass is uniformly small.
+
+The averaged distribution thus varies continuously in $L^1$. For a sequence $x_j\to x$, discard a small closed ball at zero and the region outside a large ball with small mass for the limit and eventually the sequence, using weak convergence and absence of an atom at zero. On the remaining compact region use continuous cutoffs and approximate the $L^1$-valued kernel uniformly by finite sums of fixed densities times continuous scalar functions via a partition of unity. This proves the claim. Letting the support of $\rho$ shrink now proves total variation continuity and absolute continuity of the centered energy measures, since both properties are preserved by uniform total variation limits. For general sections add back the continuous vacuum atom. This proves the assertion of Section \ref{tv}.
+
+\section{Comparison in the original labels}\label{localize}
+Take the normalized functions $r_n$ above. Consider the sections
+$z_{n,i}(x)=r_n(x)v_x(A_i)$.
+They belong to $\mathcal D$ by part 1. For each matrix entry, the difference between their energy measure and the selected one has total variation bounded by
+\[
+ \int_X r_n(x)^2\,
+ \|\mu_x^{v(A_i),v(A_l)}-\mu_{x_*}^{v(A_i),v(A_l)}\|_{\rm TV}\,d\nu(x)
+ \longrightarrow0 .
+\]
+This uses Section \ref{tv} and concentration. Norms of the sections remain bounded independently of $n$ for each fixed list. Approximate each by $V(B_i)$ in the local difference span, with errors going to zero. The error for every multiplier in the unit ball is bounded by the norm errors times the corresponding bounded norms, by two applications of Cauchy--Schwarz. This gives part 2 for strict words. The same assertion for arbitrary vectors follows by first using density in the selected norm, including for the centered vectors of separated smears. The vacuum line is exact and the cross terms vanish for all spectral multipliers.
+
+This construction uses exact limiting readings and existence of local approximants. It supplies no effective modulus for the limits or for the search over words. To describe the local approximation, first replace $v_x(A)$ by $V_x(A)-m_x(A)\Om_x$. Use the polynomial formula for $r_n$ and \eqref{mult} repeatedly, with fixed earlier approximants before the next separation limit. Equivalently, project onto increasing finite local difference spans by least squares. The Gram matrices are mixed readings, and the cross terms with $z_{n,i}$ are integrals of polynomials in separated signatures, evaluated by the train identity. So are the target squared norms. Singular Gram matrices pose no issue: one may search the rational complex span to within a prescribed squared error. In this construction every approximation test is determined from the mixed table and the designated signature, without access to a spectral projector on the selected Hilbert space.
+
+\paragraph{Order of limits.}
+For every fixed finite word and fixed time shift in this construction, round sites once and apply the token adjoint at the cut. The \src{FiniteVolume}{FixedPointReturns.fixedPeriod} property gives the mesh limit at the selected period and \src{Existence}{ContinuumLimit.pointwise} then gives the refined volume limit. Fixed separations keep all insertions in the patch eventually. For smears use \texttt{ContinuumLimit.smeared} with the same normalization. Only after those limits are the train separations sent to infinity. For example, given any fixed centered selected vectors $a_i$, there is one sequence of local difference combinations $B_i^{(n)}$ for which
+\[
+ \ip{a_i}{e^{-tH_{x_*}}a_l}
+ =\lim_{n\to\infty}\lim_{k\to\infty}\lim_{N\to\infty}
+ S_{N,k}\big((\theta B_i^{(n)})\tau_{t,N} B_l^{(n)}\big)
+\]
+for every $t\ge0$. Here $S_{N,k}$ means the finite Wilson reading and $\tau_{t,N}$ uses any converging lattice translation. The outer convergence of the continuum pairings is uniform on the entire time half-line. The two inner limits are pointwise in $t$. No finite-period spectral projection is used to approximate a discontinuous Borel function. Those functions act only after reconstruction.
+
+\section{An exact simultaneous time intertwiner}
+We now prove part 3. The issue for an isometry is energy multiplicity. Equality or inclusion of closed supports alone would be insufficient.
+
+\paragraph{Multiplicity on the mixed complement.}
+In the dual coordinates of the characteristic function the covariance law is $U(\Lambda)P(D)U(\Lambda)^{-1}=P(\Lambda^{-\mathsf T}D)$. Indeed conjugating translations by a pure Lorentz transformation acts on their argument by $\Lambda$ by \texttt{productCoordinates} and \texttt{translationCompatibility}. W0, uniqueness of Fourier transforms and polarization then give the stated projection law. The inverse transpose is again a proper orthochronous Lorentz transformation.
+
+Let $m_x=\inf\spc(H_x|_{\mathcal K_x})$ in this paragraph only, with $+\infty$ on a zero complement, and put $m=\inf_x m_x$. For each nonempty open angular patch $U\subset S^2$ restrict joint momenta to $\mathbf p\ne0$, $\mathbf p/|\mathbf p|\in U$. For a phase with nonzero complement the energy projection restricted to this patch is nonzero on every Borel set $B$ of positive Lebesgue measure in $(m_x,\infty)$.
+
+Indeed take a finite maximal joint spectral measure $\sigma$ by summing the diagonal measures of a dense sequence of unit vectors with positive summable weights. Its null sets are exactly those of the joint projection. They are preserved under the dual connected Lorentz group by W0 and covariance of translations. Choose $b>m_x$ with $B\cap(b,\infty)$ of positive measure. There is positive $\sigma$ mass with $0<p^0<b$. Each such nonzero momentum has invariant mass less than $b$. Along its orbit the region with energies in $B\cap(b,\infty)$ and directions in $U$ has a preimage of positive Haar measure. For detail, a nonzero future mass shell above rest is parametrized by energy and direction. Rotations span the two angular tangent directions and a boost along the momentum changes energy with nonzero derivative there. The orbit map is a submersion there and onto by rotations and boosts, including on the punctured null cone. In local coordinates Haar measure has positive smooth density, so the assertion follows by the change of variables formula and countably many charts. If the region were $\sigma$-null, its inverse image under each fixed group element would be $\sigma$-null. Tonelli over Haar measure contradicts the positive preimage just established.
+
+The joint projection fields used here are measurable. On the countable word sections their Fourier transforms are continuous in $x$ at each translation, as in Section \ref{tv}. Weak continuity for positive measures and polarization give Borel matrix entries on every Borel set. Removing the vacuum is measurable as well. Thus we may take the mixed subspace in each angular patch by fiberwise projection. It reduces energy. Its energy measure class on $\mathcal D$ is exactly Lebesgue measure on $(m,\infty)$. Absolute continuity follows phasewise from Section \ref{tv}, with no endpoint atom. For the converse take $b>m$ so the given Borel set above $b$ has positive measure. The phases with $m_x<b$ include a nonempty open set: at one such phase some local centered word has positive spectral weight in $(0,b)$, and continuity preserves this strict inequality. Full support gives that set positive probability. The preceding phasewise result makes the direct integral projection in the patch nonzero there. More explicitly some member of the countable fundamental family detects it on a positive-measure set, by a countable union.
+
+There are countably many pairwise disjoint open angular patches. Each corresponding subspace contains a cyclic copy of $L^2((m,\infty),dE)$ for energy multiplication. Indeed decompose a separable spectral representation into countably many orthogonal cyclic subspaces by successively projecting a dense sequence onto the unused complement. A summably weighted sum of normalized cyclic vectors from those subspaces, with all weights nonzero, has scalar measure equivalent to the maximal class. Its cyclic span gives the asserted copy by change of density. Since the entire mixed space is separable, the mixed complement therefore has countably infinite energy multiplicity almost everywhere on $(m,\infty)$. In concrete terms one can represent it on $L^2((m,\infty),dE;\ell^2)$ by listing the above copies and then any remaining cyclic summands, dropping zero-density coordinates measurably. In the zero-space case the corresponding claim is empty.
+
+\paragraph{Matching given labelled vectors.}
+The selected complement has absolutely continuous energy measures supported in $[m,\infty)$, so it embeds by the same cyclic construction. We check the additional approximation claim. Work over $(m,\infty)$ with Lebesgue measure and measurable fibers. With the inner product linear in the second variable, for a list of length $r$ write $A(E)$ for the positive Gram matrix density of the selected centered vectors and $B_n(E)$ for that of the localized sections $z_{n,i}$. Their entries converge in $L^1$ by Section \ref{localize}. Consequently
+\[
+ \int\|A(E)^{1/2}-B_n(E)^{1/2}\|_{\rm HS}^2\,dE\longrightarrow0 .
+\]
+For example from any subsequence take a further one on which the entrywise $L^1$ errors are summable. There is then pointwise convergence almost everywhere, and $2\operatorname{Tr}(A+B_n)$ has an integrable common majorant there. Apply continuity of the finite matrix square root and dominated convergence.
+
+In the mixed fiber choose an isometry $U_n(E):\C^r\to\ell^2$ taking the columns of $B_n^{1/2}$ to the mixed list. This is first an isometry of the column span by equality of Grams and then extends by infinite multiplicity. Take the selected list to the columns of $U_n A^{1/2}$ and extend the resulting isometry of spans to the entire selected fiber. All choices can be made measurably by Gram--Schmidt on the finite lists followed by coordinate vectors, skipping zero residuals. The mixed fiber has infinite dimension left after every finite list. Integrating the isometries gives a single $J$ intertwining all Borel energy multipliers. The sum of squared norm errors on the list is the integral displayed above. Taking $n$ large proves part 3. In particular, if desired, each selected vector can now be represented by a \emph{norm Cauchy} sequence of finite local mixed differences converging to its image under this one isometry. The concentrating sections themselves need not be Cauchy.
+
+\section{Decay, centering and the lattice implication}
+Here are three distinct forms of the conclusion. They specify exactly where each rate comes from.
+
+\paragraph{An unconditional family with common decay.}
+The words $W_j$ separate the characters by their expectations. The probes $F_j$ formed from them have zero expectation in each character and are total on the complement. For a finite combination $A$ of the $W_j$, write $F=A-\tau_h A$. Then
+\begin{align*}
+ 0\le S((\theta F)\tau_t F)
+ &=\int_X\ip{V_x(F)}{e^{-tH_x}V_x(F)}\,d\nu(x),\\
+ 0\le\ip{V_x(F)}{e^{-tH_x}V_x(F)}
+ &\le \frac{4h^2}{(t+2h)^2}\,\|V_x(A)\|^2,\qquad t\ge0 .
+\end{align*}
+Indeed maximize $y^{t/h}(1-y)^2$ on $[0,1]$ and discard the factor at most one. This is a common decay bound for the actual mixed and phase readings, with constants controlled before differencing. For the original centered words, Theorem \ref{decay} gives the common $O_A(t^{-2})$ bound in the phases. Even without that quantitative argument the centered words admit the exact uniform approximation
+\[
+ \sup_{x\in X}\|V_x(A-\tau_L A)-v_x(A)\|^2
+ =\max_{x\in X}\ip{v_x(A)}{e^{-2LH_x}v_x(A)}\longrightarrow0.
+\]
+The functions on the right are continuous, decrease and have zero pointwise limit, so Dini's theorem applies. In particular
+\[
+ \lim_{L\to\infty} S\big((\theta(A-\tau_L A))\tau_t(B-\tau_L B)\big)
+ =\int_X\ip{v_x(A)}{e^{-tH_x}v_x(B)}\,d\nu(x)
+\]
+uniformly in $t\ge0$ by contraction. Here $L$ comes after the Wilson limits. By totality and contraction each fixed centered Hilbert vector also clusters, with no universal polynomial rate claimed on the unit sphere.
+
+\paragraph{A rate for the full compact test class.}
+For every fixed $\epsilon>0$ the phase-centered diagonal of a compact positive smear on separated sites is $O((1+t)^{-2+\epsilon})$ uniformly in the character, also across time ties. Here are details giving the needed constants. For a list of fixed length and labels in a compact separated positive set, let $0<\eta\le1$ bound the minimum time gap from below, including the first height. The norm of the evolved centered point vector at time $t/2$ is at most
+$C\eta^{-K}/t$ by Appendix \ref{power} with some finite $K$ independent of the sites. Indeed on the enlarged suffix cone every fixed Schwartz seminorm of the representative there costs at most a fixed power of $\eta^{-1}$: a polynomial in the suffix momenta is multiplied by exponential decrease with exponent at least $c\eta$ up to a bounded factor. The locality estimate needs only a fixed integrable spatial power, say five, hence finitely many such seminorms. More explicitly the joint boundary order fixes the polynomial cost of translations in the cutoff argument before the order of tail decay is chosen. Taking that order larger by five and integrating gives the asserted polynomial cost. The empty and one-letter cases need no intersite gaps.
+
+At any configuration sort by time, breaking ties arbitrarily. Increase the $j$th height by $j u$, leaving the spatial positions unchanged. For $u=\eta,2\eta,\ldots,r\eta$ each list is strict with gaps at least $\eta$ for small $\eta$. All lists stay in a fixed compact separated enlargement. Extrapolate the vector at $u=0$ by polynomial interpolation at these $r$ points. The coefficients depend only on $r$, and Taylor's formula and the preceding joint regularity give norm error $O_r(\eta^r)$ uniformly over characters and the original compact set. Centering and evolution are contractions. Thus the evolved centered norm is at most $C_r(\eta^{-K}/t+\eta^r)$. The same $K$ works for every $r$, since only the undifferentiated strict readings use the inverse-gap estimate. Take $\eta=t^{-1/(K+r)}$ at large $t$ and choose $r$ with $2r/(K+r)>2-\epsilon$. Integrating the norm bound against the absolute test and squaring proves the claim. For products of real-time Schwartz fields the original inverse-square bound follows directly from Steps 2 and 3 of Appendix \ref{power} with the given tests, so it holds on the full W1 polynomial domain after centering.
+
+\paragraph{An exact common decaying bound from the mixed table.}
+There is a wordwise version with no exponential hypothesis at all. For a separated positive test $A$, put
+$K_A(t)=S((\theta A)\tau_t A)$ and $c_x(A,t)=\langle v_x(A),e^{-tH_x}v_x(A)\rangle$. Then
+\[
+ 0\le K_A(t)-K_A(\infty)=\int_X c_x(A,t)\,d\nu(x)
+ \le R_A(t):=\max_{x\in X}c_x(A,t)\downarrow0 .
+\]
+Here $K_A(\infty)=\int_X |m_x(A)|^2d\nu$ follows by dominated convergence. The maximum tends to zero by continuity and Dini's theorem. We now specify $R_A(t)$ solely through normalized mixed time pairings, without knowing the maximizing point or its probability.
+
+Let $P$ range over finite complex linear combinations of strict positive words with $\int |m_x(P)|^2d\nu>0$. Set $A_{r}=A-\tau_r A$ and $Z_{r,L}=A_{r}\,\tau_L P$. For point tests, including finite combinations, we have
+\begin{equation}\label{normalized}
+ \boxed{\displaystyle
+ R_A(t)=\sup_P\ \lim_{r\to\infty}\lim_{L\to\infty}
+ \frac{S((\theta Z_{r,L})\tau_t Z_{r,L})}
+      {S((\theta\tau_L P)\tau_L P)} .}
+\end{equation}
+For point words, first hold $r,t$ fixed. The train identity gives the limit of the fraction as
+\[
+ \frac{\int_X |m_x(P)|^2 \langle V_x(A_r),e^{-tH_x}V_x(A_r)\rangle\,d\nu}
+      {\int_X |m_x(P)|^2\,d\nu}.
+\] The denominator is eventually positive. The $r$ limit then uses the uniform centered approximation above. For a joint smear replace $A$ by a point quadrature $A^{(l)}$ in the displayed fraction, and insert $\lim_{l\to\infty}$ between $\sup_P$ and $\lim_{r\to\infty}$. This precise order is justified by uniform norm approximation across $X$ from joint regularity of the reflected Gram kernels. In fact the quadrature error in the normalized character integral after the two separation limits is uniform in $P$ and $t$, by Cauchy--Schwarz and contraction.
+
+The upper bound in \eqref{normalized} is automatic. For the reverse, the linear span of the signature functions is uniformly dense in $C(X)$. To see closure under multiplication, use the following identity for strict words $B,P$.
+\[
+ S_x(B\,\tau_L P)-m_x(B)m_x(P)
+  =\ip{v_x(\tau_a\theta B)}{e^{-(L-a)H_x}v_x(P)}
+\]
+for $a$ putting $\tau_a\theta B$ in positive time. The right side tends to zero uniformly by the uniform centered approximation. Conjugation is realized by a reflected translate, and Stone--Weierstrass now applies to the uniform closure of the span. Thus a continuous bump around a maximizer can be approximated by $m_x(P)$, and full support proves equality. In fact countably many $P$ with rational complex coefficients and rational sites suffice by joint regularity and multilinearity. The right side is $O_A(t^{-2})$ for strict tests and $O_{A,\epsilon}(t^{-2+\epsilon})$ for the full compact class, uniformly over these normalized auxiliary choices. The numerator uses mixed Wilson data with the mesh and volume limits taken before $L$, $r$ or $t$.
+
+\paragraph{Transfer of the given normalized bound.}
+For each $t\ge0$, any bound
+\begin{equation}\label{input}
+ S((\theta F)\tau_t F)\le b(t) S((\theta F)F),
+ \qquad F\in\mathrm{span}\{F_j\},
+\end{equation}
+passes with exactly the same $b(t)$ to all of $\mathcal K_{x_*}$. This follows by part 2 using $1$ and $e^{-tE}$ simultaneously, or by part 3 and contraction. More generally the same holds for any positive semidefinite comparison of bounded Borel multipliers and any number of test vectors. One uses the same approximants in every matrix entry and closedness of the positive cone. In particular every fixed field-domain vector and its Hilbert completion are included. The least constant equals the supremum of the corresponding least constants over the phases, by part 1 and the all-phase comparison. If $b(t_0)<1$ at one $t_0>0$, the spectral theorem gives the common exponent $-\log b(t_0)/t_0$ for all times, with the usual zero-space convention.
+
+If instead there is only a common exponent $\delta$ with separate finite prefactors on the individual $F_j$ for sufficiently large times, that also suffices. For each $j$ any positive spectral mass on $[0,c]$ with $c<\delta$ would contradict that bound. Totality then eliminates the whole projection, giving \eqref{input} with $b(t)=e^{-\delta t}$. Even unbounded subsequences of tested times depending on $j$ suffice. The same proof works from positive first differences of the individual $W_j$, since $(1-e^{-hE})^2\le1-e^{-hE}$.
+
+\paragraph{A direct check of the exponential transfer with one word at a time.}
+Here is a second proof of the exponential assertion, using only two consequences of the analytic reconstruction. For each $j$ use the diagonal momentum measure $\mu_x$ of $V_x(W_j)$ in the given W0 theory. The first consequence is
+\[
+ \Re S_x((\theta\tau_s W_j)\tau_t W_j)
+ =\int e^{-(s+t)E}\,d\mu_x,\qquad s,t\ge0 .
+\]
+The second is that every real-time polynomial word applied to the vacuum is in the closed span of the $V_x(W_j)$. The first follows from Appendix \ref{vectors} and the second from Appendix \ref{local}. These are precisely the two analytic inputs of \texttt{LaplaceData}. The use of $\max(E,0)$ in the code leaves these integrals unchanged by W0. The microscopic representatives exist by surjectivity of the token projection, and their reflected tokens use the common adjoint. Choose each representative once for all phases.
+
+Fix $j$ and let $w(E)=(1-e^{-hE})^2$. The four separated terms give
+\[ F_x(t)=S_x((\theta F_j)\tau_t F_j)=\int e^{-tE}w(E)\,d\mu_x. \]
+It is continuous in $x$, and its integral over $X$ is exactly the corresponding mixed reading. The assumed bound for large times extends to all $t\ge0$ by increasing the prefactor, since $0\le F_x(t)\le F_x(0)$. For $b>e^{-\delta t}$ and $n\ge1$,
+\[
+ b^n\big(F_x(t)-bF_x(0)\big)_+
+ \le b^n\int (e^{-tE}-b)_+ w(E)\,d\mu_x
+ \le F_x(nt).
+\]
+The last inequality follows pointwise by splitting at $e^{-tE}=b$. Integrate in $x$, divide by $b^n$ and let $n$ grow. The integral of the first positive part vanishes, so it is zero everywhere by continuity and full support. Taking $b$ down to $e^{-\delta t}$ gives the sharp bound separately in every phase.
+
+Now repeat the middle inequality within one phase at $t=1$, using the sharp bound at $n$. The integral of $(e^{-E}-b)_+w(E)$ vanishes for every rational $b>e^{-\delta}$. A countable union excludes the whole interval $0<E<\delta$, since $h>0$. Thus its joint momentum projection kills each original $V_x(W_j)$. By the second analytic consequence, W1 cyclicity and the dense domain it vanishes on the physical Hilbert space. At energy zero the forward cone leaves only zero momentum. Its range is invariant pointwise by W0 and therefore lies in the vacuum line. This proves the exponential assertion on every vacuum complement without selecting a positive-probability character or interchanging any time and phase limits.
+
+\paragraph{A single normalized time suffices on arbitrarily short windows.}
+Here is a local proof which avoids the totality of the mixed local domain for the exponential transfer. Fix $t>0$, $\delta\ge0$, $b=e^{-\delta t}$ and one of the $W_j$. Pick any rational $d>0$ so small that every forward translate through $d$ stays in the box. For the empty word any $d>0$ works. The normalized bound at $t$ alone on finite real combinations of the differences on each grid $s=md/2^k$, $0\le m\le2^k$, gives the sharp physical bound at every time. Indeed each translated difference is again on the original list, and a zero mixed norm gives a zero time pairing by contraction.
+
+Use $N=2^k$, $r=d/N$ and the Chebyshev polynomial $P_N$ given by $P_1(y)=y$ and $P_{2N}(y)=2P_N(y)^2-1$. Apply $P_N(e^{r\delta}\tau_r)$ to the difference. Its largest shift is $d$. In the squared pairing the two copies give the multiplier $P_N(e^{r(\delta-E)})^2$ on the measure $w(E)d\mu_x$. This follows by expansion into real coefficients since the reflected shifts $s,s'$ contribute the factor $e^{-(s+s')E}$. Write $B_x(v)$ for this filtered pairing at delay $v$.
+
+For any $u\ge0$, $c>0$, take $N$ large enough that $Nd\ge c^2 t$. Put $z=e^{-tE}-b$, $y=e^{r(\delta-E)}$. Then
+\[
+ c z e^{-uE}\le z P_N(y)^2+2\qquad(E\ge0).
+\]
+For $E\ge\delta$ this follows from $-1\le z\le0$ and $|P_N(y)|\le1$. For $E\le\delta$ induction gives $P_N(y)\ge1+N^2(y-1)$, so $P_N(y)^2\ge Nd(\delta-E)\ge c^2 z$ since $0\le z\le t(\delta-E)$. Use $cz\le c^2z^2+1$. Integrating first over momentum and then over characters yields, with the phase index omitted for averages,
+\[
+ c(F(t+u)-bF(u))\le B(t)-b B(0)+2F(0)\le 2F(0).
+\]
+The right side is independent of $c$. Hence $F(t+u)\le bF(u)$ for every $u\ge0$. Iteration and $0\le F(u)\le F(0)$ give $F(v)\le e^{\delta t}F(0)e^{-\delta v}$ for all $v\ge0$. Apply the one-word argument above. This uses no uniform estimates on the size of the coefficients or the number of words. Finite grid expansions, the two integrations and the iteration are the steps in \texttt{testedGrid}, \texttt{integratedPacket}, \texttt{mixedStep} and \texttt{iterateWindow}.
+
+For ordinary mixed centering by the scalar $S(A)$, the plateau is
+\[
+ \lim_{t\to\infty}\left[S((\theta A)\tau_t A)-|S(A)|^2\right]
+   =\int_X |m_x(A)-S(A)|^2\,d\nu(x).
+\]
+If this is zero for each separating $W_j$, continuity and full support give equality everywhere, and separation makes $X$ a singleton. In that case all the unselected labelled pairings themselves equal the selected pairings. The direct comparison above does not require such a collapse. It would be incorrect to demand separation by the expectations of the $F_j$ themselves, since all those expectations vanish.
+
+\paragraph{When only selected-phase totality is known.}
+There is a useful variant for other lists of lattice representatives. Suppose that for each test $A$ of an arbitrary list the all-time mixed readings of its limiting class are known and the selected centered vectors $v_{x_*}(A)$ span densely in $\mathcal K_{x_*}$. It is enough for each centered spectral measure
+$\alpha_x^A(B)=\|1_B(H_x)v_x(A)\|^2$
+to vary weakly in $x$, as it does for the above tests. Mixed totality of this other list is unnecessary. For example assume that for each test and some common $\delta>0$,
+\[
+ \int_X\!\int_{(0,\infty)} e^{-tE}(1-e^{-hE})\,d\alpha_x^A(E)\,d\nu(x)
+ \le C_A e^{-\delta t}
+\]
+along some unbounded sequence of times. The integral equals the first difference of the original mixed readings, unchanged by subtracting any fixed scalar plateau. Suppose a phase charged $(0,\delta)$. A nonnegative continuous bump of height at most one supported inside $[a,c]\subset(0,\delta)$ would have positive integral there, and hence positive phase average by continuity and full support. The left side would dominate a positive multiple of $(1-e^{-ha})e^{-ct}$, a contradiction. This proves exclusion for that test at every phase. Apply the closed spectral projection to the selected dense span. The same proof works with the factor squared or omitted, and for a bound on ordinary mixed covariance since the plateau is nonnegative. Thus even a different comparison family needs only the labelled disintegration identities, continuity and selected totality for this exponential version.
+
+For the time differences constructed here those facts are already established on the November hierarchy. If a ground-vector route supplies just a nested $\limsup$ on the left of the lattice estimate and the convergent squared norms on the right, the mixed identity identifies that $\limsup$ with the required pairing. This handles the order of quantifiers used for the local-vector alternative of YM-E7 without inferring a bound for the entire finite-volume transfer from those vectors.
+
+\paragraph{On a ground-state comparison route.}
+Fix the same group, action, periods, cutoffs, unselected table and phase as above. Suppose the periodic-to-ground comparison of YM-E8 holds on the local list and the translated products required here. For the one-step gap route, the pure ground representatives of the differences have zero ground overlap at finite cutoff. Indeed choose a common cut, use the same rounding for a word and shift by an integer $h_N$ with $h_N a_N\to h$, where $a_N$ is the mesh. A shift multiplies its ground-state half-vector by $T_{N,k}^{h_N}$ by gluing free strips at the cut, since the normalized transfer fixes the exterior ground vector. Thus the difference has the factor $I-T_{N,k}^{h_N}$. All ground expectation subtractions cancel. If E8 is stated only for centered pairings, the same cancellation holds for periodic means by lattice translation invariance. For each fixed finite list the stencils eventually avoid the cuts. Since the comparison includes the Gram entry, the squared norms converge to $S((\theta F)F)$. No uniform norm bound on the undifferenced microscopic operator is needed.
+
+If the supplied lattice estimate on those vectors is
+\[
+ \ip{f_{N,k}}{T_{N,k}^{n_N}f_{N,k}}
+ \le e^{-\delta n_N a_N}\|f_{N,k}\|^2,\qquad n_N a_N\to t,
+\]
+first pass to the mesh limit at each sufficiently large period and then to the specified volume limit. The result is \eqref{input}. This estimate follows in particular from a one-step bound on the whole lattice complement, as requested in YM-E1 or the simply connected case of YM-E7. In the local-vector route a limiting upper bound with the same right-hand side after passage to norms suffices on a mixed-total difference family. For a different family one must supply the identifications and the appropriate totality described above. The comparison here does not turn a bound on an unspecified subspace into a bound on $\mathcal D$.
+
+There is also a formulation with no ground comparison. Take the upper estimate on the periodic mixed readings themselves, with the normalization and ordered limits of Section \ref{localize}. Passage to \eqref{input} is then immediate by those identities. Both routes yield the same conclusion for the designated vacuum, without a further selection hypothesis.
+
+\paragraph{Stronger conclusion for a comparison of ordinary connected readings.}
+Suppose the available comparison is for the connected reflected product on each original $W_j$, with its own mixed mean subtracted, and it gives
+\[
+ 0\le S((\theta W_j)\tau_t W_j)-|S(W_j)|^2
+ \le b_j(t),\qquad b_j(t)\longrightarrow0 .
+\]
+It suffices that each upper estimate hold along its own unbounded sequence. For instance, this follows from an ordinary connected YM-E8 comparison at each fixed time and far-volume decay of the corresponding centered ground pairings. With a one-step bound on the lattice complement one can take
+$b_j(t)=e^{-\delta t}(S((\theta W_j)W_j)-|S(W_j)|^2)$
+by the centered Gram limits. The variance argument forces a singleton phase space. Thus equality now holds on the original words themselves without differencing or taking a localized sequence. If the comparison is available on a dense smooth mollifier family, the same conclusion follows from the vanishing variances for those readings and passage to strict points.
+
+In this case there is no ambiguity at the real-time boundary. Equality of the separated Euclidean readings for all strict times gives equality of the holomorphic time functions by uniqueness on the imaginary-time slice, then equality of the joint tempered boundaries. For any two cyclic Wightman realizations of those boundaries with the given adjoints, the map sending a labelled product on the first vacuum to the same product on the second preserves the Gram forms by the adjoint identity. It factors through null vectors and extends to a unitary by W1. Appending a field on the left and translating all tests show that this unitary intertwines the fields on the polynomial domain and the real translations, with the empty word mapping to the vacuum. This conclusion concerns the supplied physical labels. Their conventional perturbative interpretation is a different identification.
+
+\section{Verification against the four inputs of the pressure route}\label{four}
+For clarity we check the four data requirements of Fedotkin, Section 8.2, directly on the present refinement. This set of checks concerns the use of time pairings. It does not assume his separate auxiliary pressure inequality.
+
+\paragraph{I. Local tests.}
+Use any finite linear combination $A$ of jointly smeared words, including the empty word, compactly supported in a positive open slab $(0,\ell)$ for an integer $\ell$, away from collisions. The mixed vectors are linear and total since mollifying strict points in that slab approximates their Gram vectors. For each pair of terms the product of the reflected and translated test kernels is a smooth compact separated test. The factors on the two sides have disjoint time ranges for every $t\ge0$. They have exactly the product normalization of \src{WilsonLattice}{WilsonFamily.smear}, including the power of the mesh for each inserted point. At fixed suitable period, integer physical translations by $n$ are exactly $nd$ links for inverse mesh $d$. The spatial and temporal representatives on each fixed compact support do not wrap for all sufficiently large periods. More generally for a rounded shift approaching $t$, use uniform convergence on a compact separated enlargement by \texttt{FixedPointReturns} and the Riemann sums for the smooth moving tests. Thus the limits of the reflected products are the indicated Gram pairings for every integer $n$ and every real $t\ge0$, by the two ordered limits, not only the three values used in a pressure test.
+
+\paragraph{II. One common finite approximation.}
+At a fixed late cutoff write $L$ for the positive one-step kernel constructed below on the compact spatial slice with product Haar probability. 
+
+We spell out the positive transfer representation to account for possible backward thermal transitions. On a slice take product Haar measure on spatial links. Split the spatial plaquette density equally between the two incident time steps. With temporal links set to the identity in a slab, the temporal plaquette kernel is a product of
+\[
+  e^{-\beta}\exp\big((\beta/m)\operatorname{Re}\operatorname{Tr}(XY^*)\big)
+\]
+over spatial links, where $m$ is the defining matrix size. This follows by reading \src{WilsonLattice}{plaquette} with the temporal links fixed. The bare parameter is positive on the tail by the trajectory. Each kernel is positive semidefinite by the real matrix inner product and its exponential series of tensor powers. Multiplication on the two sides by the spatial half-density preserves positivity. Integrating the temporal links amounts to Haar averaging a spatial gauge transformation at the upper boundary, by changing the upper slice variables in the conditional kernel. The temporal-gauge kernel commutes with simultaneous slice gauge transformations by invariance of the matrix inner product, and the spatial weight is invariant. Hence the average is multiplication by a commuting orthogonal projection. The resulting positive self-adjoint operator $L$ has continuous kernel on a compact space and is Hilbert--Schmidt. Its cyclic trace $Z=\operatorname{Tr}L^R$ gives the normalizer by kernel composition.
+
+Here the physical period is $P$, the inverse mesh is $d$ and $R=Pd$. For $w=d\ell$ let $B$ be the integrated insertion kernel of the $w$-step strip, with its row facing the inner cut and column facing the outer free region. This is the adjoint orientation to the matrix with the outer index first in the companion paper. Both kernels are continuous at this cutoff. For $B$ this follows by finite sums of local stencils and integration of continuous functions on compact spaces. In this orientation, joining the cut strips gives
+\[
+ \frac{\operatorname{Tr}(B^*L^{nd} B L^{R-2w-nd})}{\operatorname{Tr}L^R},
+ \qquad R=Pd .
+\]
+The same $B$ gives the fourth expression
+\[
+ \frac{\operatorname{Tr}((B^*B)^2L^{R-4w})}{\operatorname{Tr}L^R}.
+\]
+Indeed join four consecutive strips with alternating adjunction. The two reflected pairs have centers $2\ell$ apart, up to a common cyclic shift. All stencils stay in their open strips. In particular all four supports in the expanded tests avoid interstrip coincidences by a fixed margin. The fourth expression has a finite ordered limit by exactly the same convergence argument as in I, so is bounded on an ordered tail depending on $A,\ell$. This controls one and the same insertion, with no uniform sup norm bound on a renormalized microscopic field.
+
+For a refining finite Borel partition of the slice with diameters tending to zero, compress both kernels to the normalized indicators of the positive-measure cells. The one-step matrix remains positive semidefinite. The lifted kernels are cell averages and converge in Hilbert--Schmidt norm to the original kernels by uniform continuity. Thus the top eigenvalues converge by operator norm convergence and the traces above converge by telescoping each fixed finite product and using the trace-norm estimate for a product of two Hilbert--Schmidt factors. When $n=0$ omit the identity factor. At least two factors occur in every trace. The denominator is positive and so is the limiting top eigenvalue $\lambda_0$. This also gives convergence of the normalized trace $\operatorname{Tr} L^R/\lambda_0^R$ at that cutoff. These are simultaneous approximants for any fixed list of tests, with the quadrature limit taken first.
+
+\paragraph{III. Resolution into phases.}
+Parts 1 and 2 of Theorem \ref{selection} and the joint regularity proof give the phase law, continuity and integrated identities for each such joint test on every shift. On each character, point mollifiers and Appendix \ref{local} give density for the very same test list. The selected point lies in the support by \texttt{fullSupport}. The selected time operator of the OS space is unitarily equivalent to $e^{-H_{x_*}}$ by the Gram isometry of Lemma \ref{vectors}, including at time zero.
+
+\paragraph{IV. Physical realization.}
+Here the relevant map is from the selected OS completion to the selected physical space, distinct from the mixed time embedding in Theorem \ref{selection}. The Gram isometry just described is onto by totality. Spatial translations of the tests act by the physical spatial unitaries by translation covariance of the Gaussian construction. Pull back the physical joint projection measure by this unitary. Its energy marginal gives the selected Euclidean step, and the real time unitaries obtained by spectral calculus are the physical real translations. Thus the inverse unitary intertwines the full real translation group and all joint projections. Zero energy gives the vacuum line by W0.
+
+For the centered trace use \src{CorrelationHierarchy}{TraceTest.centered} and the common adjoint. Its one-field spectral measure can be constructed by dividing the joint measure of a Gaussian smear by the squared positive-sign Fourier transform of that Gaussian on compact sets. Convolving the Gaussian with an arbitrary test in both orders proves that the measure for that test is the same measure times the squared modulus of its positive-sign transform, also after any joint projection. Explicitly, for the Gaussian $g$, a test $\varphi$ and every bounded Borel set $D$, the squared projected norms give $\int_D|\widehat g^+|^2\,d\mu_\varphi=\int_D|\widehat\varphi^+|^2\,d\mu_g$. Divide on compact sets and exhaust momentum space. Modulated Gaussian bounds give polynomial growth by temperedness. By the one-point ket representative in Appendix \ref{power}, reflected trace insertions at $\pm s/2$ give its Laplace integral with multiplier $e^{-sE}$. The trace leading coefficient from \texttt{TraceTest.shortDistance} is $3\dim_{\mathbb R}\mathfrak g/\pi^4>0$, so the vacuum complement is nonzero and its spectral infimum finite. This step asserts no strict lower bound for that infimum.
+
+\paragraph{Using a three-time form inequality.}
+For example if the mixed estimate is the one in Fedotkin, Section 10.3,
+$\langle u,(U-q)(1-U)u\rangle\le0$ on the local span, $U=e^{-H}$ and $0\le q<1$, it extends to the whole mixed space by boundedness. The spectral projection on $(q,1)$ must be zero by strict positivity of the polynomial there. The invariant eigenspace at $1$ is removed exactly by $\mathcal D$. Thus \eqref{input} holds at time one with $b(1)=q$ and the designated phase inherits it. No passage of a single signed integrand through disintegration was assumed. The same argument applies to any group for which this form inequality is obtained. Establishing the pressure hypothesis itself is not a consequence of I--IV.
+
+\appendix
+\section{Positive words in the given physical space}
+We write $\chi$ for a character in these appendices, using $x$ for site variables. Time differences of ordered tube points have positive imaginary parts. The joint boundary, slice growth, Euclidean restriction and tensor-test identities used below are the fields of \src{VacuumReconstruction}{PhaseSource} on each character. The forward energy cone, translation compatibility, domain and covariance are those of the given \src{Wightman}{WightmanTheory}. We use $U(t)=e^{itH}$ for real time. On each character the $H=0$ subspace is the vacuum line, since the cone forces momentum zero there and W0 gives vacuum uniqueness.
+
+\begin{lemma}\label{vectors}
+In each component there are vectors $V_\chi(W)$ in its given Wightman space such that
+\[
+ V_\chi(1)=\Om_\chi,\quad
+ \ip{V_\chi(A)}{V_\chi(B)}=S_\chi((\theta A)B),\quad
+ V_\chi(\tau_t B)=e^{-tH_\chi}V_\chi(B).
+\]
+The strictly ordered positive point words span a dense subspace.
+\end{lemma}
+
+\begin{proof}
+Suppress $\chi$. Use inner products linear in the second entry. For complex times $z_i$ with $0<\Im z_1<\cdots<\Im z_k$ and real spatial points $x_i$, smear the physical fields in word order on the vacuum with normalized Gaussians
+\[
+ G_\epsilon(u-z_i,y-x_i)=(2\pi\epsilon)^{-2}
+ \exp\big(-((u-z_i)^2+|y-x_i|^2)/(2\epsilon)\big).
+\]
+The square in time is complex bilinear. These are Schwartz functions on real spacetime. Taking an inner product gives a boundary distribution tested on a product of such Gaussians, by W1 and the tensor identity of \texttt{PhaseSource}. The bra centers occur in reversed conjugate order with adjoint labels. Thus all combined imaginary heights $h$ are strictly increasing, including across the cut.
+
+Here is a contour argument using only boundary convergence on a fixed Schwartz test. Write $L(z,p)$ for the tube value at real configuration $p$ with $z h$ added to its times and $g_z$ for the Gaussian product with the same shift of its centers. For $\Im z>0$ and any fixed $r>0$,
+\[
+ F(z):=\int L(z,p)g_0(p)\,dp
+ =\int L(ir,p)g_{z-ir}(p)\,dp.
+\]
+Both expressions are holomorphic there. On compact subsets the first integrand is bounded by a constant times $g_0$ by \texttt{sliceGrowth}, since the minimum imaginary gap is bounded below. For the second, completing squares gives a constant times the product of real Gaussians with twice the variances. Cauchy's estimate on smaller discs permits differentiation under the integral. On the line $z=ir+a$, $a\in\R$, the equality is a real change of variables by $ah$, so the identity theorem applies. Set $z=i(r+1)$ and take $r\downarrow0$. The right side converges to the boundary distribution on the fixed test $g_i$ by \texttt{boundary}, and the left side tends to $F(i)$. This works for different widths at every site. For an empty list the product is one.
+
+As both widths decrease to zero the inner product tends to the tube value at the combined centers by continuity and the slice bound. In particular the vectors are Cauchy by the three inner products in a squared difference. Their limits $V(z,x)$ have this Gram kernel. At purely imaginary times the kernel is the claimed reflected value by \texttt{euclidean}. The Gram kernel gives norm continuity by the squared-difference identity. Along any complex time line the scalar pairings with vectors on that line are holomorphic by \texttt{holomorphic}. For an arbitrary testing vector, project onto the closed span of that line and approximate the projection by finite linear combinations. Norm continuity gives locally uniform convergence of the scalar pairings, proving weak holomorphy. Real common time shifts act by $U(t)$ by W2. A common shift $w$ is allowed for $\Im w>-\Im z_1$. On the upper half-plane the two vector functions $V(z+w,x)$ and $e^{iwH}V(z,x)$ agree by boundary uniqueness. Scalarize their difference and reflect across a real interval, where its continuous boundary is zero. This proves the semigroup identity.
+
+If a vector annihilates the purely imaginary positive words it annihilates the holomorphic vectors throughout the tube by uniqueness on an open totally real slice (or successive one-variable uniqueness). To return to the real boundary, keep the Gaussian width fixed. For each fixed set of real centers, the vector of the original complex Gaussian word equals the integral of $V$ on its height slice against real Gaussians of the same widths in all four coordinates. The squared norms on both sides and their cross term are the same double Gaussian integral by the contour identity and the defining limit of $V$. Integrability follows from the uniform bound on vector norms at fixed heights given by the diagonal tube bound. Thus annihilation of $V$ implies annihilation of every complex Gaussian word, then every real Gaussian word by taking $r\downarrow0$ at fixed width. Real Gaussian translates span a dense space in Schwartz topology when widths can vary, by Gaussian mollification and approximation of the convolution by finite sums for compact smooth tests. The joint boundary norm formula gives continuity for product tests. W1 cyclicity concludes the proof.
+\end{proof}
+
+Choose a finite complex basis in each grade and a token for each basis element, using surjectivity. Take all finite words in these tokens with rational coordinates and strictly increasing positive times, including the empty word. This gives the unrestricted rational list before localization to $O$. The Gram identity and smoothness on separated sites give norm continuity in the sites. Label multilinearity holds in the vectors by the Gram identity and density. Thus the same list works in all phases. It separates characters since arbitrary separated configurations can be translated into positive time, permuted and approximated by strictly ordered ones, including at equal times by smoothness. Translation invariance for the strictly ordered values follows from real translation covariance continued to imaginary shifts, and then extends by continuity. Apply injectivity in \texttt{ObservablePhases.Law}.
+
+Compactly supported smooth joint tests inside the strictly ordered positive region give Bochner integrals of these vectors. The same is true on positive separated configurations with times allowed to coincide. To see this, order the sites and pass to the limit in the Gram kernel using permutation symmetry and smoothness, which give the same limit from either ordering. Conversely point vectors are norm limits of compact product mollifications supported inside the strict region for strict words. One can therefore replace the countable point list by countably many such mollifications, with widths tending to zero per word. Their supports may be chosen in disjoint time slabs within each word.
+
+
+In the mixed space the Gram identity follows by integration for finite lists, so the operators on words induced by forward shifts are self-adjoint positive contractions there as well. They descend through null vectors and are strongly continuous by the kernel, density and contractivity. The spectral theorem, or uniqueness of positive roots starting with the unit step and then continuity, gives the semigroup. Its unit step has zero kernel by the phase norm integral. This proves the claims about existence of the mixed generator without needing surjectivity of the map to the direct integral.
+
+\section{Localization to one box and ordered tube estimates}\label{local}
+For each fixed list of labels the joint tempered boundary distributions are continuous in $\chi$ on each Schwartz test by \texttt{Phases.characterContinuity}. They are therefore equicontinuous by uniform boundedness. In real time variables let $F_{\chi,h}$ be the tube slice at a strictly increasing height vector $h$, retaining real spatial variables. Fourier transform in real times with kernel $e^{-iu\cdot\xi}$. Locally in frequency,
+\[
+ \widehat F_{\chi,h}=e^{-h\cdot\xi}\widehat F_{\chi,0}.
+\]
+Indeed differentiate along $rh$ by the Cauchy--Riemann equations and use the boundary at zero against compact frequency tests. The same argument applies to any strictly increasing heights. The support of the boundary lies where $h\cdot\xi\ge0$ for all such $h$. For a compact frequency test in $h\cdot\xi<0$, multiply it by $e^{rh\cdot\xi}$ and test the slice at $rh$ as $r\to\infty$. The test tends to zero in Schwartz space and the slices for this fixed phase are uniformly bounded for large $r$ by \texttt{sliceGrowth}. This proves the support assertion. Equivalently $\sum\xi_i=0$ and the tail sums $\sum_{i>j}\xi_i$ are nonnegative, by writing $h$ in terms of its initial height and positive gaps.
+
+For compact positive smears kept a positive distance from all time ties, order the sites in each term. Pair a spatial test at fixed heights with the slice at zero real times. In the Fourier formula insert a smooth cutoff equal to one near the support cone, vanishing where $|\sum\xi_i|>2$ or some tail sum is below $-2$, and equal to one for the corresponding bounds $1,-1$. On this support $e^{-h\cdot\xi}$ decays exponentially at infinity, uniformly for bounded heights with gaps bounded below. Indeed the total sum and the tail sums form invertible linear coordinates. The resulting multiplier is Schwartz and represents the slice value after spatial testing by Fourier inversion, with the usual $(2\pi)^{-n}$ factor. It depends continuously on $h$ in Schwartz topology there. Integrating against smooth compact tests in the heights therefore gives one joint Schwartz boundary test. This proves phase continuity for the smeared pairings, also for first moments. It gives uniform convergence of the time quadratures with smooth spatial smearing.
+
+We first prove joint real analyticity of the strictly ordered component readings with bounds locally uniform in $\chi$ for fixed labels. The spatial variables matter here. Separate smoothness and character continuity alone would not justify this conclusion.
+
+Let $W_\chi^{(r)}$ be the joint tempered Wightman boundary distribution for the ordered list of $r$ labels. Write $p_i$ for the Fourier variables dual to the spacetime arguments, with kernel $e^{-i\sum p_i\cdot x_i}$, and put $P_j=\sum_{i>j}p_i$ for $0\le j<r$ (indices $1,\dots,r$). Its Fourier support satisfies
+\[
+ P_0=0,\qquad P_j^0\ge|\mathbf P_j|\quad (1\le j<r).
+\]
+Indeed translate all tests after slot $j$ by the same real spacetime displacement $z$. On product tests the result is a matrix coefficient of $U_\chi(z)$ between the adjoint prefix and the suffix vacuum vectors by W1, W2 and translation compatibility. Its Fourier support in $z$ lies in the forward cone by W0 and polarization. For the whole list it is constant. More explicitly, averaging the suffix shifts against a Schwartz function of $z$ whose positive-sign transform is supported off that cone gives zero. This averaging is continuous on joint Schwartz tests since translation seminorms grow at most polynomially in $z$. Product tests are dense (for instance by the tensor Hermite expansion), so the same vanishing holds on arbitrary joint tests. In Fourier variables this multiplies the transformed distribution by the chosen positive-sign transform at $P_j$. Taking that transform equal to one locally proves the asserted support. The zero-total-momentum case uses the same argument.
+
+At strict heights $s_1<\cdots<s_r$ the temporal Fourier identity proved above applies also after spatial Fourier transformation. On the support the exponential multiplier is
+\[
+ \exp\Big(-s_1P_0^0-\sum_{j=1}^{r-1}(s_{j+1}-s_j)P_j^0\Big).
+\]
+Use a smooth cutoff equal to one near the support and confined to $|P_0|\le 2$ and $P_j^0\ge|\mathbf P_j|-3$. Such a cutoff is obtained from a bump in $P_0$ and smooth steps in $P_j^0-\sqrt{1+|\mathbf P_j|^2}$ equal to one above $-2$ and zero below $-3$. At positive minimum gap the multiplier with this cutoff has exponential decrease in all frequency directions, because the $P_j$ are invertible linear coordinates. The estimate persists with a smaller exponent after sufficiently small complex variations of all spatial coordinates and heights in the inverse Fourier kernel. Derivatives only introduce polynomial factors or bounded derivatives of the cutoff. Thus the inverse transform at each ordered configuration is a pairing of the boundary distribution with a locally holomorphic family of Schwartz tests, including the Fourier normalization. Equality first holds distributionally by the slice identity and then pointwise by continuity. For $r=1$ total momentum alone gives compact frequency support. Equicontinuity of the boundary distributions above gives the asserted phase-uniform bounds. The same analytic continuation holds for the mixture by integration, or by pairing with the averaged tempered boundary functional.
+
+In particular the mixed Gram kernel of any two fixed label lists is jointly real analytic on the product of the two strict positive ordered domains, including coincident bra and ket parameters because of reflection. For any $u\in\mathcal H_{\mx}$ the scalar function
+$x\mapsto\ip{u}{V_{\mx}(W(x))}$ is real analytic there. To see this, expand the two-variable Gram kernel around $(x_0,x_0)$. Difference quotients of the vectors for each multi-index converge in norm because their mutual inner products converge to the corresponding mixed derivative. For $d_\alpha=\partial^\alpha V(x_0)/\alpha!$ the coefficient of the paired monomials of degrees $(\alpha,\beta)$ is $\ip{d_\alpha}{d_\beta}$. Cauchy bounds on the diagonal coefficients give $\|d_\alpha\|\le C R^{-|\alpha|}$ for some $C,R>0$. The vector series therefore converges locally. Its difference from $V(x)$ has zero squared norm by expanding the three Gram terms in the same polydisc. This also proves the assertion phase by phase.
+
+If $u$ annihilates all words in $O$, the identity theorem on the connected strict ordered domain makes it annihilate all positive words of each length and fixed label list. The empty word is included. By continuity and multilinearity, rational sites inside $O$ and basis tokens suffice. This gives totality in the mixed space and in each phase. The same analytic continuation of the first moments gives separation of characters.
+
+
+Here and below $V_{\mx}=V$, $\mathcal H_{\mx}=\mathcal H$. The Fourier argument gives the full tube with successive imaginary differences strictly forward: each such difference pairs positively with all nonzero forward momenta, uniformly on the unit cone on compact subdomains. The same cutoff therefore gives exponential decrease. Real boost covariance in this tube follows by W2 on product tests, density, Fourier transformation of the boundary and change of variables in the regularized pairing. The cutoff can be changed freely if it remains one near the support with the indicated decay. This justifies the infinitesimal complex rotations used in Section 2.
+
+\section{A common power law before time differencing}\label{power}
+
+Write $c_\chi(A,t)=\langle v_\chi(A),e^{-tH_\chi}v_\chi(A)\rangle$ and $K_{\mx}(A,t)=S((\theta A)\tau_t A)$. The estimates in this section take the continuum reconstruction as input. They use no clustering rate as an assumption. We work in three spatial dimensions.
+
+\begin{theorem}\label{decay}
+For every finite linear combination $A$ of strictly ordered positive point words, there is a finite $B_A$, independent of the character, such that for $t,u>0$,
+\begin{align}
+ \|1_{(0,u]}(H_\chi)V_\chi(A)\|^2 &\le B_A u^2/2, \label{low}\\
+ 0\le c_\chi(A,t)&\le B_A/t^2,\label{powerineq}\\
+ 0\le K_{\mx}(A,t)-\int_X |S_\chi(A)|^2\,d\nu&\le B_A/t^2 . \label{plateau}
+\end{align}
+This holds also for compact smooth smears supported inside the strict positive ordered region. For fixed lists of labels and bounded coefficients the constants can be taken uniform over compact subsets of the strict domains.
+\end{theorem}
+
+\begin{proof}
+\textit{Step 1. Real-time representatives.}
+Denote a real-time smeared word by $B(f)$, using a joint Schwartz test $f$ in all its variables. Only its vacuum vector and vacuum pairings are needed. For a joint test these are defined by approximation by finite sums of product tests. In fact the squared norm of a difference is the joint boundary functional on the tensor product of the reversed adjoint test and the test itself. This proves norm convergence by continuity of that functional and continuity of the Schwartz tensor product. The same applies to $B(f)^*\Omega$ with the common adjoint labels. This notation makes no assertion about closures of unbounded product operators. Equicontinuity from Appendix \ref{local} makes these estimates uniform in $\chi$.
+
+For each point word with heights $0<s_1<\dots<s_r$ and spatial positions $\mathbf x_i$ we give a single such test independent of $\chi$. With the Fourier conventions of Section \ref{local}, prescribe
+\[
+ \widehat f(-p)=\rho(p)
+  \exp\left(-\sum_i s_i p_i^0+i\sum_i \mathbf x_i\cdot\mathbf p_i\right).
+\]
+Here $\rho$ equals one in a neighborhood of the cone on which \emph{all} suffix sums $P_0,\ldots,P_{r-1}$ are forward, and is the product of the smooth steps of Section \ref{local}, including a step for $P_0$. There is no total-momentum-zero constraint for a ket alone. The positive coefficients $s_1,s_2-s_1,\ldots,s_r-s_{r-1}$ make this multiplier Schwartz, uniformly on the indicated compact sets. For a bra the reversed adjoint gives the corresponding reversed conjugate test.
+
+To verify the representative, pair it with a strictly ordered positive word represented by the Gaussian construction in Lemma \ref{vectors}. In the combined boundary distribution the ket suffixes are suffixes of the full list. The bra suffixes before reversal become negatives of prefixes, which are also suffix momenta on the zero-total-momentum support. Hence the cutoffs equal one near the support. With Gaussian width $\epsilon$ on the bra, its Fourier factor contributes the reflected imaginary shifts and real spatial positions, multiplied by $e^{-\epsilon |p_{\rm bra}|^2/2}$. In the inverse transform one may insert the full-list cutoff of Section \ref{local}. On that cutoff the joint exponential decreases in all momentum directions, so the extra Gaussian tends to one after multiplication in Schwartz topology. The resulting pairing is precisely the reflected Euclidean reading by the slice identity. Totality in Lemma \ref{vectors} proves equality of the vectors. Integration over compact smears preserves the Schwartz bounds. Use linearity for sums, with the empty word represented by the identity.
+
+\textit{Step 2. An integrable commutator derivative.}
+Write $B$ for the resulting combination, $v=B\Omega_\chi$, $w=B^*\Omega_\chi$ and $U_\chi(s,\mathbf x)$ for real translations. Define
+\[
+ G_\chi(\mathbf x)=\left.\frac1i\partial_s
+ \left(\ip{v}{U_\chi(s,\mathbf x)v}
+       -\ip{w}{U_\chi(-s,-\mathbf x)w}\right)\right|_{s=0}.
+\]
+Both vectors are smooth for translations because translating their joint tests is smooth in Schwartz topology. By covariance and the vacuum axiom the expression in parentheses is the vacuum expectation of $[B^*,\alpha_{(s,\mathbf x)}(B)]$, where $\alpha$ translates the whole word. This identity first holds on product tests and extends as a pairing.
+
+For $R=|\mathbf x|\ge 8$, cut every real spacetime argument of the unshifted tests to a Euclidean ball of radius $R/8$, with a smooth cutoff equal to one inside $R/16$. For $|s|<1$ all cross pairs have spatial distance at least $3R/4$ and time difference at most $1+R/4$. Thus both cut words commute by W3. This extends from products by approximating compact joint tests by product sums inside slightly enlarged balls, obtained by multiplying Schwartz tensor approximants by one cutoff per slot. For any fixed finite set of Schwartz seminorms and any $m$, the discarded tails, including one time derivative, are $O(R^{-m})$ in those seminorms by Schwartz decay and the product rule. Translations by $\mathbf x$ cost at most a fixed polynomial in $R$ in the finitely many seminorms controlling the boundary pairings. Choosing $m$ larger absorbs this cost. Equicontinuity over characters thus gives
+\[
+ \sup_\chi |G_\chi(\mathbf x)|\le C_{A,M}(1+|\mathbf x|)^{-M}
+ \quad\text{for every } M .
+\]
+On bounded spatial sets use the uncut tests directly. This argument uses locality only for real-time compact supports. Imaginary-time point insertions themselves have no assumed compact localization as Minkowski operators.
+
+\textit{Step 3. Positive spatial density.}
+Let $\mu_v,\mu_w$ be the finite positive joint translation measures of these vectors, with kernel $e^{i(sE+\mathbf x\cdot\mathbf p)}$. The first energy moments are finite by smoothness. The minus sign and the reversed translation give a sum of positive measures. Precisely, $G_\chi$ is the Fourier transform with positive sign of
+\[
+ \lambda_\chi(D)=\int_{\mathbf p\in D} E\,d\mu_v(E,\mathbf p)
+     +\int_{-\mathbf p\in D} E\,d\mu_w(E,\mathbf p).
+\]
+Fourier inversion gives a bounded density, at most
+$M_A=(2\pi)^{-3}\sup_\chi\|G_\chi\|_{L^1(\R^3)}$.
+The first summand is dominated by this same density. In particular $\mu_v$ assigns no positive-energy weight to $\mathbf p=0$. For every nonnegative decreasing function $f$ on $(0,\infty)$, the cone bound $E\ge|\mathbf p|$ gives
+\[
+ \int_{E>0}f(E)\,d\mu_v
+ \le M_A\int_{\R^3}\frac{f(|\mathbf p|)}{|\mathbf p|}\,d^3\mathbf p
+ =4\pi M_A\int_0^\infty r f(r)\,dr .
+\]
+Taking $B_A=4\pi M_A$ and using the indicator of $(0,u]$ and $f(r)=e^{-tr}$ proves \eqref{low} and \eqref{powerineq}, since the zero-energy subspace is the vacuum line. Equation \eqref{plateau} follows by the mixture law. All seminorm bounds above are uniform on compact strict configurations.
+\end{proof}
+
+\section{A direct test of the open spectral band}\label{directband}
+
+Here is an alternative proof for the exponential transfer. It avoids the density assertion about point words in Appendix A. Fix one phase and write $J$ for its joint spectral projection on $0<E<\delta$. The mixed test and the positive Laplace argument imply $JV(W)=0$ for each tested local word. In passing to limits of sites we use only the continuity of the Gram kernel. In passing to words with arbitrary physical labels we use multilinearity of the vector, which already follows by pairing with all point words, since the difference itself belongs to their span.
+
+\paragraph{Heights.} With spatial sites fixed, suppose the heights lie in any open interval of positive times. For arbitrary strictly ordered positive target heights $h$, choose strictly ordered initial heights $g$ in that interval. Along $g-z(g-h)$ use imaginary time centers $i(g-z(g-h))$. The set on which their imaginary parts are positive and strictly ordered is open and convex and contains $[0,1]$. Testing the vector against $Jw$ for arbitrary $w$, the identity theorem gives vanishing at $z=1$. Once all positive heights are available, the same argument on $i(h-zd)$ at $z=i$ gives arbitrary real time coordinates $d$.
+
+\paragraph{A spatial continuation by finite differences.}
+Consider a word with positive ordered heights and shift a nonempty suffix by $x b$ for a real parameter $x$ and a fixed purely spatial displacement $b$. Write $F(x)$ for the resulting vector. Cut its Gram pairing with $F(y)$ just before that suffix. Move the origin of imaginary time to a point in the gap at the cut, using $0$ as the lower endpoint when the prefix is empty. Common imaginary translation preserves the wave value by the real translation identity and holomorphy. Reverse and conjugate everything on the left of the new origin. The Gram identity now gives
+\[
+ \ip{F(y)}{F(x)}=\ip{B(y)}{U(xb)v},\qquad \sup_y\|B(y)\|\le M,
+\]
+where $v$ is the unshifted suffix at the lowered heights. Indeed the labels and heights in $B(y)$ are fixed, so the diagonal bound is \texttt{sliceGrowth} at a single minimum gap. The new cut involves only strictly ordered positive words on its two sides.
+
+For some $c>0$, the diagonal measure $\mu_v$ satisfies $K=\int e^{cE}\,d\mu_v<\infty$. To see this, take $c$ smaller than the first new height and pair the holomorphic common shift with the energy cutoff $P_{[0,N]}v$. On real translations the scalar is the Fourier transform of the truncated diagonal measure. The latter is entire, so at imaginary translation $-ic$ the truncated exponential moment equals a pairing bounded independently of $N$. Monotone convergence proves the claim.
+
+Let $D$ denote the forward difference with step $d=t/(2m)$, for $m\ge1$. On the forward cone $|p\cdot b|\le L E$ for some finite $L$. Since $|e^{iu}-1|\le |u|$ and $s\le e^s$ for $s\ge0$,
+\[
+ \|(U(db)-1)^m v\|^2
+ =\int |e^{idp\cdot b}-1|^{2m}\,d\mu_v
+ \le (L |t|/c)^{2m} K .
+\]
+Apply the Gram formula with $m$ differences on both sides. The sum of absolute coefficients on the bra side is $2^m$. Hence
+\[
+ \sup_x\|D^mF(x)\|^2\le 2^m M\sqrt K (L|t|/c)^m.
+\]
+Choose $\rho>0$ so small that $2L\rho/c\le 32^{-2}$. Suppose $JF$ vanishes on the segment from $x$ to $x+t/2$ with $|t|\le\rho$. For $k\le m$, $JD^kF(x)=0$. In $(1+D)^{2m}F(x)=F(x+t)$ the remaining terms have norms after projection at most $\|J\| 2^{k-m}(M\sqrt K)^{1/2}32^{-m}$ before the binomial coefficients. Summing gives an upper bound tending to zero. Thus vanishing on any interval about the origin propagates by doubling up to radius $\rho$ and then by steps of $\rho/2$ along the whole line. This uses no locality of the imaginary-time insertions.
+
+Starting with all sites in a spatial box, free the last site first. Inductively shift a suffix whose first site still lies inside the box and whose later sites are already unrestricted. Fix their initial positions so that at the desired displacement all final positions have the prescribed values. For small displacements the first site stays inside the box, giving the initial interval just used. This frees one more spatial site. The same argument works for any nonempty open spatial set.
+
+\paragraph{Back to the cyclic domain.}
+Let $v$ now denote an arbitrary real smeared word vector with tests $f_j$. At heights $r h_j$, with fixed $0<h_1<\dots<h_n$ and $r>0$, form
+\[
+ u_r=\int V(p+i r h)\prod_j f_j(p_j)\,dp.
+\]
+The notation adds imaginary parts in time only. The vector function is continuous and bounded at these heights by the Gram kernel and the minimum-gap bound. The integral exists and $Ju_r=0$. For any real spacetime displacement $b$, W2 replaces the ket tests in $U(b)u_r$ by $f_j(\cdot-b)$. Fubini and reversal of the bra variables express $\ip{u_r}{U(b)u_r}$ as one slice integral at heights $r(-h_n,\dots,-h_1,h_1,\dots,h_n)$ against a fixed tensor test. The boundary axiom, W1 and W2 give
+\[
+ \ip{u_r}{U(b)u_r}\longrightarrow\ip{v}{U(b)v}.
+\]
+By W0 these are characteristic functions of finite positive spectral measures. At $b=0$ their total masses converge. If $v\ne0$, normalize by these masses on the eventual nonzero tail. L\'evy's continuity theorem gives weak convergence along $r=1/(j+1)$. By the open-set inequality of the Portmanteau theorem, the limiting measure of $0<E<\delta$ is zero. The zero vector is immediate. Thus $Jv=0$ on all cyclic words, and $J=0$ by W1 and boundedness. This is sufficient for the exponential estimate on the whole vacuum complement.
+
+\paragraph{A separate check of totality.}
+In the same phase let $u$ be orthogonal to the countable local family. The scalar version of the height and spatial continuation above gives
+$\ip{u}{V(p+ih)}=0$ for arbitrary real centers $p$ and ordered positive heights $h$, with the imaginary displacement in the time coordinates. Keep the labels fixed. The vector obtained by using Gaussian tests of common positive width at these complex centers equals the average of $V(q+ih)$ against the real Gaussian centered at $p$. To see equality, pair two such averages at independent widths. The contour identity and Fubini give exactly the Gram pairing of the corresponding smeared field vectors. Taking just the first width to zero gives equality when tested against $V(q+ih)$. Integrating this equality and using the equal squared norms gives equality of the vectors. Thus $u$ annihilates the smeared vectors. Sending $h$ to zero along a ray gives the real Gaussian tests by continuity of the joint Schwartz test and the boundary functional.
+
+Here are details of the last approximation for general products of Schwartz tests. Write $v(f)$ for the physical word with tests $f$, $f(y)$ for the product of their values and $f_y$ for their independent translations. We have
+\[
+ \int f(y)v(g_y)\,dy=\int g(y)v(f_y)\,dy .
+\]
+To justify this, let $L_j$ be a tube function along the boundary sequence at heights scaled by $1/(j+1)$, and $F$ a fixed joint Schwartz test. The pairings $\int L_j(z) F(z-y)\,dz$ are polynomially bounded in $y$ uniformly in $j$. Indeed if this failed we could choose $j_i,y_i$ so that the absolute pairings times $w_i=2^{-i}(1+\|y_i\|)^{-i}$ exceed $i+1$. For every bounded sequence $c$, the sum $\sum_i c_i w_i F(\cdot-y_i)$ is Schwartz by the derivative estimates for translations. The pairings with $L_j$ are bounded in $j$ by boundary convergence and give continuous linear functionals of $c$ since each $L_j$ is bounded. Uniform boundedness on $\ell^\infty$ applied to the unit sequences gives a contradiction.
+
+The Gram identity now gives polynomial growth and continuity of $v(f_y)$, so both vector integrals exist. Pair against a test word with the same labels. At positive heights, Fubini and the substitution $y\mapsto z-y$ on the second block interchange $f,g$. The uniform polynomial bound just proved permits passage to the boundary under the outer integral. The difference lies in the closed span of the testing words, hence vanishes. Take $g$ to be a normalized Gaussian shrinking to zero. The left side is orthogonal to $u$ and the right side converges to $v(f)$ by continuity and polynomial growth. W1 gives $u=0$.
+
+Finally the physical time shift agrees on these vectors with the operator built from the given joint spectral measure. One may test the shift against spectral projections of the original vector, first truncating the energy as above. Integrating the identity against the heat multiplier and comparing squared norms gives vector equality. The only fixed vectors for positive delay are the vacuum multiples by W0. Self-adjointness now gives density of the differences in the vacuum complement. The Lean statements are \texttt{catalogueDense}, \texttt{heatWalk} and \texttt{differencesDense}.
+
+\section*{Status and references}
+This proves a time-pairing transfer on the November continuum data and gives actual mixed approximants. It does not prove the upstream positive exponent, the ground-state comparison, or conventional field matching. A claim of a positive Yang--Mills mass gap would require additional work. The direct-integral, continuity and isometry arguments here are written proofs, pending independent review.
+
+The pinned \href{https://github.com/yang-mills-group/OpenAI-YM-20261104/tree/c1bb5a5566b2bad9d593980d470439f815895317/lean/YangMills}{November interfaces} are linked in the text. The \href{https://openrsi.foundation/openrsi-physics/yang-mills/YM-E10/}{Physics Commons block YM-E10} describes the transfer question. See also I. Fedotkin, \href{https://zenodo.org/records/25166286/files/ym-su2-spatial-separators-main.pdf}{Spatial Separator Methods for Thermal Trace Bounds and the Mass Gap Problem in Four-Dimensional SU(2) Yang--Mills Theory}, Sections 8.2, 10.3 and Appendix C.4 for the earlier conditional phase argument.
+\end{document}

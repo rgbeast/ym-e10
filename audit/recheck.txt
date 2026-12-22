@@ -1,0 +1,160 @@
+Verified 330 upstream source checksums.
+Fresh output directory build/v432/verification-ZTIq9nHI
+Reused 330 upstream objects checked by SHA-256.
+Geometry.lean: OK
+Wightman.lean: OK
+WilsonLattice.lean: OK
+FreeFields.lean: OK
+CorrelationHierarchy.lean: OK
+VacuumReconstruction.lean: OK
+LatticeFields.lean: OK
+Phases.lean: OK
+Lean (version 4.32.0, x86_64-unknown-linux-gnu, commit 8c9756b28d64dab099da31a4c09229a9e6a2ef35, Release)
+fae039348e28dbfe759c969f9081c4b25a8084b29071177b415c3c5ca11a61a9  Audit.lean
+'SpectralTransfer.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralTransfer.wilsonClosure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralTransfer.quarterTransfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralTransfer.mirrorLoss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralTransfer.partialLoss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralTransfer.foldedTilt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralTransfer.nestedBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralTransfer.gateWitness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralTransfer.selectWilson' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralTransfer.trainLimit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralTransfer.trainViolation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralTransfer.trainComparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralTransfer.selectedTimeBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralTransfer.onComplement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralTransfer.generatorRate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralTransfer.differenceReading' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralTransfer.selectedDecay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralTransfer.noBand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralTransfer.sharpLaplace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralTransfer.phaseBand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralTransfer.positiveSupport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralTransfer.bandToDecay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralTransfer.physicalTransfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralTransfer.singleCharacter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralTransfer.clusteredTable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralTransfer.positiveSeparate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralTransfer.tailTransfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralTransfer.continuumTransfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralTransfer.runTransfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralTransfer.packetPoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralTransfer.integratedPacket' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralTransfer.windowTransfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralTransfer.testedGrid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralTransfer.gridTransfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralTransfer.localTransfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralTransfer.orbitCut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralTransfer.orbitLaplace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralTransfer.scalarBoundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralTransfer.tubeTransfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralTransfer.continuumDecay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralTransfer.continuumWindow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralTransfer.analyticIntegral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralTransfer.lineBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralTransfer.fixedTestShift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralTransfer.gaussianTest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralTransfer.gaussianShift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralTransfer.narrow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralTransfer.sharpGram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralTransfer.weakAnalytic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralTransfer.sharpMove' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralTransfer.curveAnalytic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralTransfer.walkPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralTransfer.wickIdentity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralTransfer.passBand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralTransfer.packIntegral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralTransfer.packetIntegrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralTransfer.boundaryProjection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralTransfer.bandWords' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralTransfer.realSites' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralTransfer.continuumSlab' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralTransfer.propagate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralTransfer.jumpNorm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralTransfer.planeBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralTransfer.suffixZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralTransfer.uniformSuffix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralTransfer.freeSuffix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralTransfer.continuumBox' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralTransfer.allLabels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralTransfer.sitesCont' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralTransfer.sampleTransfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralTransfer.rationalDense' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralTransfer.tokenSpan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralTransfer.continuumSamples' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralTransfer.allSamples' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralTransfer.delayToMixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralTransfer.phaseRate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralTransfer.mixedRate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralTransfer.quadraticGram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralTransfer.packetLaplace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralTransfer.centeredPacket' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralTransfer.tableLocal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralTransfer.phaseToTable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralTransfer.tableToPhase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralTransfer.traceNonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralTransfer.ratiosExist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralTransfer.layerDiag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralTransfer.heatOpLimit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralTransfer.heatDiag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralTransfer.heatIdentity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralTransfer.heatSemigroup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralTransfer.heatVacuum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralTransfer.restrictedNorm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralTransfer.supSelected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralTransfer.optimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralTransfer.continuumOptimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralTransfer.individualRate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralTransfer.agreeFlat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralTransfer.agreeChains' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralTransfer.catalogueSeparates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralTransfer.shiftEnvelope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralTransfer.offsetCont' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralTransfer.displacementBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralTransfer.boundarySwap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralTransfer.gaussApprox' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralTransfer.fitAverage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralTransfer.modulatedCont' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralTransfer.fitLimit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralTransfer.sharpTotal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralTransfer.catalogueDense' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralTransfer.heatWalk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralTransfer.heatFixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralTransfer.differencesDense' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralTransfer.continuumWitness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralTransfer.quadraticReal' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralTransfer.matchedTransfer {G : GaugeGroup} {run : Construction G} (m : MatchedRun run) (p : ℕ → ℕ)
+  (hp : StrictMono p) {a b h δ : ℝ} {U : Set Spacetime} {y : Spacetime} (ha : 0 ≤ a) (hb : a < b) (op : IsOpen U)
+  (hy : y ∈ U) (zero : time y = 0) (hh : 0 < h)
+  (mix : MixedDecayBound (run.refine p hp).hierarchy m.lattice (catalogue ha b U rationalSites (basisTokens ⋯)) h δ) :
+  SelectedPhaseDecayBound (run.refine p hp).hierarchy.theory δ
+SpectralTransfer.matchedWitness {G : GaugeGroup} {run : Construction G} (m : MatchedRun run) (p : ℕ → ℕ)
+  (hp : StrictMono p) {a b h δ : ℝ} {U : Set Spacetime} {y : Spacetime} (ha : 0 ≤ a) (hb : a < b) (op : IsOpen U)
+  (hy : y ∈ U) (zero : time y = 0) (hh : 0 < h) :
+  let T := (run.refine p hp).hierarchy;
+  have r := ⋯;
+  (Function.Injective fun x w => ObservablePhases.signature T x (w.word ha).w) ∧
+    (Submodule.span ℂ (Set.range (samplesV T.theory r ha b U))).topologicalClosure = ⊤ ∧
+      (Submodule.span ℂ (Set.range (differencesV T.theory r ha b U h))).topologicalClosure = complementSpace T.theory ∧
+        (MixedDecayBound T m.lattice (catalogue ha b U rationalSites (basisTokens r)) h δ →
+          SelectedPhaseDecayBound T.theory δ)
+'SpectralTransfer.matchedWitness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralTransfer.matchedRate' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralTransfer.matchedOptimum {G : GaugeGroup} {run : Construction G} (m : MatchedRun run) (p : ℕ → ℕ)
+  (hp : StrictMono p) {a b h : ℝ} {U : Set Spacetime} {y : Spacetime} {t : ℝ}
+  (P : Reconstruction.Phases (run.refine p hp).hierarchy) (ha : 0 ≤ a) (hb : a < b) (op : IsOpen U) (hy : y ∈ U)
+  (zero : time y = 0) (hh : 0 < h) (ht : 0 ≤ t) :
+  sSup (mixedRatios (run.refine p hp).hierarchy m.lattice (catalogue ha b U rationalSites (basisTokens ⋯)) h t) =
+      ⨆ x, sectorNorm P ht x ∧
+    ‖restrictedHeat ⋯ ht‖ ≤
+      sSup (mixedRatios (run.refine p hp).hierarchy m.lattice (catalogue ha b U rationalSites (basisTokens ⋯)) h t)
+'SpectralTransfer.matchedTransfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralTransfer.matchedTail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralTransfer.matchedDelay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralTransfer.matchedOptimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked 120 axiom lists.
+replaying Audit
+Lean kernel replay completed.
+Compiled Audit.olean matches the first build byte for byte.

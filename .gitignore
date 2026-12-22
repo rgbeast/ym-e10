@@ -1,0 +1,8 @@
+/sessions/
+/build/
+/research/
+/issue-draft.md
+*.jsonl
+*.olean
+.env*
+*.zip
