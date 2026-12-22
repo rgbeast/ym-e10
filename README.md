@@ -1,6 +1,6 @@
 # Mixed-to-vacuum transfer for PC-141 / YM-E10
 
-[Main paper](selection.pdf) · [TeX](selection.tex) · [Official block](https://openrsi.foundation/openrsi-physics/yang-mills/YM-E10/) · [Work log](log.md) · [Verification report in Russian](verification.md) · [Lean 4.32 build](lean432-check.txt) · [Single Lean source](audit/Audit.lean)
+[Main paper](selection.pdf) · [TeX](selection.tex) · [Official block](https://openrsi.foundation/openrsi-physics/yang-mills/YM-E10/) · [Work log](log.md) · [Verification report](verification.md) · [Lean 4.32 build](lean432-check.txt) · [Single Lean source](audit/Audit.lean)
 
 The proposed solution addresses the **transfer** in YM-E10 on the November Wilson family. Theorem 1 proves equality of the optimal normalized mixed bound on local time differences with the worst physical bound off the vacuum over all characters. A supplied common exponential rate therefore passes unchanged to the selected vacuum even if that character has probability zero. The paper also proves actual inverse-square decay for the generating differences and phase-centered strict words. An inverse-square estimate with test-dependent constants alone gives no positive mass gap.
 

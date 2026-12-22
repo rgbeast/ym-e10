@@ -1,84 +1,101 @@
-# Проверка YM-E10 для PC-141
+# Verification of YM-E10 for PC-141
 
-Предмет проверки — теорема 1 [основной статьи](selection.pdf) на данных [ноябрьской конструкции](https://github.com/yang-mills-group/OpenAI-YM-20261104/tree/c1bb5a5566b2bad9d593980d470439f815895317/lean/YangMills). [Постановка YM-E10](https://openrsi.foundation/openrsi-physics/yang-mills/YM-E10/) требует перенести имеющуюся оценку убывания на выбранную вакуумную фазу. Вопрос о существовании общего положительного показателя остаётся открытым. Существование исходного объекта, сопоставление полей в YM-D15 и сравнение из YM-E8 в доказательство не входят.
+This report covers Theorem 1 of the [main paper](selection.pdf) under the assumptions of the [November construction](https://github.com/yang-mills-group/OpenAI-YM-20261104/tree/c1bb5a5566b2bad9d593980d470439f815895317/lean/YangMills). [YM-E10](https://openrsi.foundation/openrsi-physics/yang-mills/YM-E10/) asks how to transfer a given decay bound to the selected vacuum phase. **Whether a common positive exponential rate exists remains open.** The proof assumes the underlying construction exists. The field identification in YM-D15 and the comparison in YM-E8 are outside its scope.
 
-## A. Поиск ошибок в математическом аргументе
+## A. Review of the mathematical argument
 
-Две отдельные внутренние ИИ-рецензии охватывают [перенос и нормировки](review-core.md) и [аналитическое восстановление](review-analytic.md). Они относятся к тексту до последних уточнений. Внешней экспертной оценки пока нет.
+Two separate internal AI reviews examined [transfer and normalization](review-core.md) and [analytic reconstruction](review-analytic.md). Both reviews are in Russian and predate the latest clarifications. External expert review is pending.
 
-| Вопрос | Результат проверки |
+| Question | Finding |
 |---|---|
-| Используется ли одна и та же теория? | Индексы и иерархия берутся из `run.refine p hp`. Для терминов, использующих нормировку следа, выбор фиксирован как `T.selected`. В §1 разделены это условие и сравнение с произвольной фазой. |
-| Допустимы ли пробы с полиномиальным усилением? | В §3 экспоненты и множители разворачиваются в конечные суммы с разнесёнными вставками. При фиксированной степени достаточно больших сдвигов. Этот маршрут имеет вспомогательные гипотезы в `Trains.lean`. Основное доказательство в Lean обходит его с помощью положительных спектральных мер. |
-| Что происходит при нулевой мере выбранной точки? | Строгое нарушение даёт положительную непрерывную часть на открытой окрестности. Её интеграл положителен благодаря полному носителю. Отношение к мере одноточечного множества нигде не требуется. |
-| Какие слова разделяют фазы и где действует оценка? | Разделяют исходные слова W. Разности F имеют нулевое среднее в каждой фазе. В §8 указана проекция на ортогональное дополнение вакуума. Для обычной смешанной ковариации может остаться дисперсия фазовых средних. |
-| Что даёт спад на отдельных тестах? | Оценка порядка (1+t)⁻² нормирована исходным словом. Нельзя перенести её константу на супремум по нормированным разностям. Экспоненциальная часть теоремы предполагает один и тот же показатель для всех тестов, разрешая разные множители. |
+| Does the argument use the same theory throughout? | The indices and hierarchy come from `run.refine p hp`. Statements that use the trace normalization fix the phase at `T.selected`. Section 1 distinguishes this requirement from the comparison with an arbitrary phase. |
+| Are the tests used for polynomial amplification admissible? | Section 3 expands the powers and factors into finite sums with separated insertions. For each fixed degree, sufficiently large shifts suffice. This argument uses auxiliary hypotheses in `Trains.lean`. The main Lean proof uses positive spectral measures to bypass that step. |
+| What if the selected point has measure zero? | A strict violation yields a continuous function whose positive part is strictly positive on an open neighborhood. Full support makes its integral positive. No step divides by the measure of a singleton. |
+| Which words separate the phases, and where does the bound hold? | The original words W separate the phases. The differences F have mean zero in every phase. Section 8 specifies the projection onto the orthogonal complement of the vacuum. The ordinary mixed covariance may retain the variance of the phase means. |
+| What follows from decay on individual tests? | The (1+t)⁻² bound uses the original word for normalization. Its constant need not control the supremum over normalized differences. The exponential part of the theorem assumes a common rate for all tests and allows a different prefactor for each test. |
 
-В основной статье уточнены также сохранение скалярных произведений на пополнении, выбор группы преобразований и пределы применимости утверждений об эффективном вычислении. Добавлено приложение D с доказательством через открытую спектральную полосу.
+The main paper also clarifies how inner products are preserved on completion, which transformation group is used, and the scope of the claims about effective computation. Appendix D gives a proof using an open spectral band.
 
-## B. Соответствие формулировок Lean и статьи
+## B. Correspondence between the Lean statements and the paper
 
-Все имена ниже принадлежат пространству `SpectralTransfer`. В [Basis.lean](Basis.lean) выбирается по одному представителю каждого вектора базиса каждой конечномерной градуированной компоненты. Выбор может быть неконструктивным. Для пространственного окна используется сечение открытого множества U плоскостью нулевого времени с указанной внутренней точкой. Времена лежат в (a,b), где 0 ≤ a < b. Упорядоченные рациональные вставки охватывают любой открытый прямоугольник статьи.
+The names below belong to the `SpectralTransfer` namespace. [Basis.lean](Basis.lean) chooses one representative token for each basis vector of each finite-dimensional graded component. The choice may be nonconstructive. The spatial window is the intersection of an open set U with the time-zero hyperplane, with a specified interior point in that hyperplane. Times lie in (a,b), where 0 ≤ a < b. Rational insertion sites with strictly increasing times suffice for any open box in the paper.
 
-| Проверяемое утверждение | Где смотреть |
+| Claim | Formalization |
 |---|---|
-| Оценка на каждом генераторе с отдельным множителем и произвольным t ≥ 0 | [MixedDecayBound](Bridge.lean), [difference](Words.lean). Аргумент `none` выбирает смешанную таблицу. |
-| Физический вывод на всех v с ⟨Ω,v⟩ = 0 при всех t ≥ 0 | [SelectedPhaseDecayBound](Physical.lean), [continuumSamples](Basis.lean). В интеграле используется диагональная мера данного совместного спектрального разложения. |
-| Непустота множества отношений с положительным знаменателем | [traceNonzero](TraceVector.lean), [ratiosExist](Quotients.lean). Используется `c.trace` для назначенной фазы. |
-| Равенство точных верхних граней и сравнение с выбранной фазой, включая t = 0 | [continuumOptimum](Optimum.lean), [restrictedHeat](Restricted.lean). Семигруппа построена по спектральным проекциям в [HeatOp.lean](HeatOp.lean) и [Semigroup.lean](Semigroup.lean). |
-| Безусловная оценка на одиночной разности строгого положительного слова | [individualRate](Individual.lean) ограничивает (1+t)², умноженное на спаривание, величиной (1+2h)², умноженной на неперенесённую диагональ исходного слова, для смеси и каждой фазы. |
-| Разделение всех характеров одним счётным семейством | [catalogueSeparates](Distinguish.lean) использует `c.phaseCorrelations`, продолжение из окна и предел для совпадающих времён при различных точках. |
-| Отражение, сопряжение, центрирование и интегрируемость | [crossNodup](Words.lean), [crossGram](Forms.lean), [centeredPacket](Packets.lean), [phaseToTable](Compare.lean). Непрерывность на компактном пространстве характеров обеспечивает интегрируемость конечных сумм. |
+| Each generator has its own prefactor in a bound valid for all t ≥ 0. | [MixedDecayBound](Bridge.lean) and [difference](Words.lean). The argument `none` selects the mixed table. |
+| The physical bound holds for every v with ⟨Ω,v⟩ = 0 and every t ≥ 0. | [SelectedPhaseDecayBound](Physical.lean) and [continuumSamples](Basis.lean). The integral uses the diagonal measure of the given joint spectral resolution. |
+| The set of quotients with positive denominator is nonempty. | [traceNonzero](TraceVector.lean) and [ratiosExist](Quotients.lean) use `c.trace` for the designated phase. |
+| The two suprema agree and bound the selected phase, including at t = 0. | [continuumOptimum](Optimum.lean) and [restrictedHeat](Restricted.lean). [HeatOp.lean](HeatOp.lean) and [Semigroup.lean](Semigroup.lean) construct the semigroup from spectral projections. |
+| A single time difference of a strictly ordered positive-time word satisfies an unconditional bound. | [individualRate](Individual.lean) bounds (1+t)² times the pairing by (1+2h)² times the unshifted diagonal pairing of the original word, both in the mixture and in each phase. |
+| One countable family separates all characters. | [catalogueSeparates](Distinguish.lean) uses `c.phaseCorrelations`, continuation from the window, and a limit for distinct sites at coincident times. |
+| Reflection, adjoints, centering and integrability are justified. | [crossNodup](Words.lean), [crossGram](Forms.lean), [centeredPacket](Packets.lean) and [phaseToTable](Compare.lean). Continuity on the compact character space ensures integrability of the finite sums. |
 
-Главное доказательство связывает гауссовы тесты и векторы в заданном пространстве через [sharpGram](PointVector.lean), [wickIdentity](Wick.lean) и [fromWick](Kernel.lean). В [sharpLaplace и phaseBand](Laplace.lean) спектральная положительность и полный носитель исключают полосу 0 < E < δ для каждой фазы. Нулевую энергию разбирают отдельно через спектральный конус и единственность вакуума. Продолжение из окна использует конечные разности по пространственным сдвигам. [passBand](Levy.lean) и [bandWords](Kernel.lean) переносят отсутствие массы открытой полосы на циклические векторы W1. Непрерывность спектральной проекции даёт результат на всём пространстве. Этот путь позволяет проверить перенос независимо от отдельного доказательства плотности точечных слов.
+The main proof relates Gaussian tests to vectors in the given Hilbert space through [sharpGram](PointVector.lean), [wickIdentity](Wick.lean) and [fromWick](Kernel.lean). In [sharpLaplace and phaseBand](Laplace.lean), spectral positivity and full support rule out spectral mass in the band 0 < E < δ in each phase. The spectral cone and uniqueness of the vacuum handle zero energy separately.
 
-### Независимая проверка плотности
+Continuation from the window uses finite differences under spatial translations. [passBand](Levy.lean) and [bandWords](Kernel.lean) extend the absence of mass in the open band to the cyclic vectors of W1. Continuity of the spectral projection extends the conclusion to the whole space. This argument establishes the transfer independently of the density proof for point words.
 
-В [continuumWitness](Witness.lean) из того же `ContinuumLimit` получены сразу четыре результата. Исходный каталог разделяет характеры, его векторы тотальны, замыкание линейной оболочки их временных разностей равно Ω⊥, а общий показатель переносится в выбранную фазу. В формулировке нет дополнительного предположения о плотности. Идентификация с физической полугруппой проверена в [heatWalk](JointCut.lean).
+### Separate verification of density
 
-Для этой проверки понадобились равномерный полиномиальный контроль сдвинутых тестов [shiftEnvelope](Envelope.lean), перестановка интегралов [boundarySwap](Exchange.lean), гауссова аппроксимация [gaussApprox](SmearSwap.lean), [fitAverage](SliceFit.lean), [fitLimit](RealFit.lean) и цикличность [sharpTotal](Density.lean). [differencesDense](Differences.lean) использует самосопряжённость и описание неподвижных векторов. [quadraticReal](ComplexForm.lean) проверяет, что у полного комплексного спаривания мнимая часть равна нулю как в каждой фазе, так и в смеси. Поэтому переход к вещественной части в `quadratic` сохраняет значение отношения из теоремы.
+[continuumWitness](Witness.lean) derives four conclusions from the same `ContinuumLimit` without any additional density assumption.
 
-## C. Проверка сборки и повторная проверка ядром
+1. The original catalogue separates characters.
+2. Its vectors span a dense subspace.
+3. The closed linear span of their time differences equals Ω⊥.
+4. The common decay rate transfers to the selected phase.
 
-Использован Lean 4.32.0 для Linux x86-64, коммит `8c9756b28d64dab099da31a4c09229a9e6a2ef35`. У проекта Yang–Mills зафиксирована [ревизия c1bb5a5](https://github.com/yang-mills-group/OpenAI-YM-20261104/tree/c1bb5a5566b2bad9d593980d470439f815895317/lean), у mathlib ревизия `81a5d257c8e410db227a6665ed08f64fea08e997`. Файлы `lean-toolchain` и `lake-manifest.json` сверены с оригиналом. Сверены также контрольные суммы [11 архивов](audit/downloads.sha256) и [330 исходных файлов](audit/upstream.sha256). Это проверка соответствия сохранённым версиям. За основу взяты официальные бинарные файлы Lean и кэш mathlib.
+[heatWalk](JointCut.lean) identifies the time shift with the physical semigroup.
 
-Для проверки через `ContinuumLimit` команда `bash verify432.sh continuum` собрала 18 исходных модулей по отдельности в пустом каталоге. Затем проверены 86 наших файлов в одной единице компиляции. [Журнал](lean432-continuum.txt) содержит 114 проверок `#print axioms` и успешное завершение `leanchecker -v Audit`. Проверенный [исходник](audit/ContinuumAudit.lean) имеет SHA-256 `153f2e5e3b74e957e6ca8e863f092c130ff92f739e74e2055b9a03980a6abac2`.
+The density proof uses the uniform polynomial bound on translated tests in [shiftEnvelope](Envelope.lean), the interchange of integrals in [boundarySwap](Exchange.lean), Gaussian approximation in [gaussApprox](SmearSwap.lean), [fitAverage](SliceFit.lean) and [fitLimit](RealFit.lean), and vacuum cyclicity in [sharpTotal](Density.lean). [differencesDense](Differences.lean) uses self-adjointness and the characterization of the fixed vectors.
 
-Для проверки через `MatchedRun` к первым 18 модулям добавлены 312 зависимостей, собранных по отдельности из неизменённых исходников. [Журнал зависимостей](audit/graph.log) содержит 26 предупреждений о стиле, неиспользуемых параметрах и устаревших именах во внешних файлах. Все 18 совпадающих бинарных модулей двух сборок сверены побайтно. В отдельный каталог проверки переданы только файлы `.olean` графа зависимостей.
+[quadraticReal](ComplexForm.lean) shows that the full complex pairing has zero imaginary part in every phase and in the mixture. Taking the real part in `quadratic` therefore preserves the value of the quotient in the theorem.
 
-[Полная сборка](lean432-check.txt) проверила все 87 наших файлов в [Audit.lean](audit/Audit.lean), SHA-256 `fae039348e28dbfe759c969f9081c4b25a8084b29071177b415c3c5ca11a61a9`. Все 120 команд `#print axioms` вернули ровно `[propext, Classical.choice, Quot.sound]`. Нет `sorryAx`, дополнительных аксиом, предупреждений и ошибок в локальном коде. В журнале напечатаны типы ключевых теорем. Компилятор и `leanchecker -v Audit` завершились с кодом 0. Это повторная проверка доказательств стандартным ядром Lean с импортированным окружением. Она не равнозначна оценке независимым экспертом, проверке другим ядром или повторной проверке всего mathlib.
+## C. Build verification and kernel replay
 
-В [Matched.lean](Matched.lean) все шесть утверждений используют именно `(m.refinement p hp).continuum`. Здесь p — любая строго возрастающая последовательность индексов периодов. Параметр m задаёт уже имеющееся свидетельство `MatchedRun run`.
+The checks used Lean 4.32.0 for Linux x86-64, commit `8c9756b28d64dab099da31a4c09229a9e6a2ef35`. The Yang–Mills project was pinned to [revision c1bb5a5](https://github.com/yang-mills-group/OpenAI-YM-20261104/tree/c1bb5a5566b2bad9d593980d470439f815895317/lean) and mathlib to `81a5d257c8e410db227a6665ed08f64fea08e997`. The files `lean-toolchain` and `lake-manifest.json` matched the upstream originals. Checksums for [11 archives](audit/downloads.sha256) and [330 source files](audit/upstream.sha256) matched the recorded versions. The builds used the official Lean binaries and the mathlib cache.
 
-| Имя | Смысл |
+### Continuum and matching interfaces
+
+For `ContinuumLimit`, `bash verify432.sh continuum` compiled 18 upstream modules separately in an empty output directory. It then checked 86 local files as one compilation unit. The [log](lean432-continuum.txt) records 114 calls to `#print axioms` and a successful run of `leanchecker -v Audit`. The [verified source](audit/ContinuumAudit.lean) has SHA-256 `153f2e5e3b74e957e6ca8e863f092c130ff92f739e74e2055b9a03980a6abac2`.
+
+For `MatchedRun`, the build added 312 dependencies to the first 18 modules, compiling each from unchanged upstream sources. The [dependency log](audit/graph.log) records 26 warnings about style, unused parameters and deprecated names in upstream files. The 18 binary modules common to both builds matched byte for byte. Only the dependency graph’s `.olean` files were brought into the separate verification directory.
+
+The [full build](lean432-check.txt) checked all 87 local files together in [Audit.lean](audit/Audit.lean), SHA-256 `fae039348e28dbfe759c969f9081c4b25a8084b29071177b415c3c5ca11a61a9`. **All 120 calls to `#print axioms` returned exactly `[propext, Classical.choice, Quot.sound]`.** The local code produced no `sorryAx` dependencies, additional axioms, warnings or errors. The log includes the types of the key theorems. The compiler and `leanchecker -v Audit` both exited with code 0.
+
+This replay uses the standard Lean kernel with its imported environment. Independent expert review, verification by a different kernel and replay of all of mathlib are outside the scope of this check.
+
+All six statements in [Matched.lean](Matched.lean) use the same `(m.refinement p hp).continuum`. Here p is any strictly increasing sequence of period indices, and m is a supplied witness of `MatchedRun run`.
+
+| Name | Conclusion |
 |---|---|
-| `matchedTransfer` | Перенос общего показателя с индивидуальными константами на всё вакуумное дополнение выбранной теории. |
-| `matchedWitness` | Разделение характеров, тотальность, плотность центрированных разностей и перенос в одной формулировке. |
-| `matchedRate` | Безусловная оценка отдельной разности порядка (1+t)⁻². |
-| `matchedOptimum` | Равенство двух супремумов и сравнение с выбранной фазой для любого представления фаз P. Существование P даёт поле `vacuumSectors`. |
-| `matchedTail` | Для неотрицательного показателя достаточно оценки при всех достаточно больших временах для каждого теста отдельно. |
-| `matchedDelay` | Для неотрицательного показателя достаточно соответствующего нормированного неравенства при одной положительной задержке для всех конечных комплексных комбинаций. |
+| `matchedTransfer` | A common rate with test-dependent prefactors transfers to the entire orthogonal complement of the vacuum in the selected theory. |
+| `matchedWitness` | One statement combines separation of characters, totality of the original vectors, density of the centered differences in the vacuum complement, and transfer. |
+| `matchedRate` | An individual difference satisfies an unconditional bound of order (1+t)⁻². |
+| `matchedOptimum` | The two suprema agree and bound the selected phase for any phase representation P. The field `vacuumSectors` supplies existence of P. |
+| `matchedTail` | For a nonnegative rate, it suffices that the estimate hold for all sufficiently large times, with a separate threshold for each test. |
+| `matchedDelay` | For a nonnegative rate, it suffices that the corresponding normalized inequality hold at one fixed positive delay for every finite complex linear combination. |
 
-### Повторная проверка всего графа
+### Replay of the full dependency graph
 
-С нуля один раз собраны все 330 внешних модулей. Из-за скорости чтения библиотек я остановил дополнительную сборку с нуля после 60 модулей. [Все 60 результатов](audit/rebuilt.txt) побайтно совпали с первой полной сборкой. Затем скрипт в новом каталоге [повторно собрал локальное доказательство](audit/recheck.txt) с проверенными по [SHA-256](audit/binaries.sha256) копиями 330 внешних объектов. Полученный `Audit.olean` побайтно совпал с первым. Полная повторная компиляция всех 330 внешних файлов за один запуск остаётся непроверенной.
+All 330 upstream modules were built from scratch once. Slow library reads led us to stop a second clean build after 60 modules. [All 60 outputs](audit/rebuilt.txt) matched the first full build byte for byte. The script then [rebuilt the local proof](audit/recheck.txt) in a new directory using copies of the 330 upstream objects verified by [SHA-256](audit/binaries.sha256). The resulting `Audit.olean` was byte-identical to the first. A second uninterrupted compilation of all 330 upstream files remains unverified.
 
-Дополнительный [скрипт проверки графа](audit/ReplayGraph.lean) стартовал с внешних импортов Lean и mathlib и вызвал `Lean.Replay` по порядку зависимостей для 330 модулей проекта и затем для `Audit`. В этих модулях проверены отсутствие прямых ссылок на `sorryAx` и отсутствие собственных объявлений аксиом. [Журнал](audit/replay-graph.txt) охватывает 10 307 записей. По правилам Lean 4.32 повторная проверка ядром исключает небезопасные и частичные определения. В нашем случае все 39 исключённых записей оказались служебными частичными определениями с суффиксом `._unsafe_rec`. Из них четыре находятся в `Audit` и соответствуют функциям `boost`, `jump`, `packet`, `leftAct`. Среди исключений нет ни одной из 120 проверенных теорем и определений. В журнале перечислены все исключения. Оставшиеся 10 268 записей прошли проверку присутствия в окружении ядра после воспроизведения. Зависимости из Lean и mathlib остаются доверенными.
+The supplementary [graph checker](audit/ReplayGraph.lean) started from external Lean and mathlib imports and invoked `Lean.Replay` in dependency order for the 330 project modules, followed by `Audit`. It checked these modules for direct references to `sorryAx` and for new axiom declarations. It found neither.
 
-### Воспроизведение
+The [log](audit/replay-graph.txt) covers 10,307 declaration entries. Lean 4.32 excludes unsafe and partial definitions from kernel replay. All 39 exclusions here were generated partial definitions ending in `._unsafe_rec`. Four belong to `Audit` and correspond to `boost`, `jump`, `packet` and `leftAct`. None of the 120 theorems and definitions checked with `#print axioms` was excluded. The log lists every exclusion. The checker confirmed that the remaining 10,268 entries were present in the kernel environment after replay. Lean and mathlib remain trusted dependencies.
 
-В новом каталоге с распакованным комплектом на Linux x86-64 запустите одну из команд. Первая проверяет все утверждения вплоть до `MatchedRun`. Для более короткой проверки на `ContinuumLimit` служит вторая.
+### Reproducing the checks
+
+On Linux x86-64, unpack the package into a fresh directory and run either command from the project root. The first checks all statements through `MatchedRun`. The second runs the shorter `ContinuumLimit` check.
 
 ```bash
 bash verify432.sh matched
 bash verify432.sh continuum
 ```
 
-Нужны Bash, Python 3, curl, GNU tar, zstd, sha256sum, доступ к GitHub и кэшу mathlib, а также место под инструменты и библиотеки. Для каждого запуска создаётся пустой каталог вывода. При подготовленном дереве проекта можно проверять сразу [Audit.lean](audit/Audit.lean) как единый файл с исходными импортами. Два варианта Audit содержат общие объявления, их следует компилировать раздельно.
+You will need Bash, Python 3, curl, GNU tar, zstd, sha256sum, access to GitHub and the mathlib cache, and disk space for the tools and libraries. Each run creates an empty output directory. If you already have a prepared project tree, you can check [Audit.lean](audit/Audit.lean) directly as a single file with the original imports. Compile the two versions of Audit separately because they share declarations.
 
-[Скрипт сборки](audit/bundle.py) объединяет только наши файлы, заменяя заголовки модулей общими импортами и отдельными секциями. Это проверяет совокупность доказательств. Самостоятельная компиляция каждого из 87 локальных фрагментов с его собственным набором импортов не проверялась. Внешние модули оставлены раздельными. Пробный вариант с объединёнными внешними модулями выявил конфликт синтаксиса и исключён из результатов. Прежний [протокол Lean 4.35](lean-check.txt) относится к ранней версии с адаптацией заголовков.
+The [bundling script](audit/bundle.py) combines only our local files, replacing module headers with shared imports and a separate section for each file. This checks the proofs together. We did not test each of the 87 local fragments as an independent module with its own imports. The upstream modules were compiled separately. A trial that combined upstream modules encountered a syntax conflict and was excluded from the results. The earlier [Lean 4.35 log](lean-check.txt) covers a version with adapted headers.
 
-Для машины с 4 ГБ памяти во время проверки использовалась подсказка ядру Linux `MADV_RANDOM` для отображённых файлов данных. При необходимости её можно воспроизвести после подготовки инструментов. [Код](audit/io.c) меняет опережающее чтение. В стандартной команде эта настройка выключена. Дополнительно выполнена [повторная проверка без LD_PRELOAD](audit/replay.txt) стандартным leanchecker. Код завершения 0.
+On the 4 GB machine used for verification, we applied the Linux `MADV_RANDOM` hint to mapped data files. The [helper](audit/io.c) adjusts file readahead. The default command leaves this option off. A [separate replay without LD_PRELOAD](audit/replay.txt) using the stock leanchecker exited with code 0. To reproduce the memory setting after preparing the tools, run the following commands.
 
 ```bash
 mkdir -p build/v432
@@ -87,7 +104,7 @@ cc -shared -fPIC -O2 audit/io.c -ldl -o build/v432/io.so
 LD_PRELOAD="$PWD/build/v432/io.so" bash verify432.sh matched
 ```
 
-При наличии каталога с уже собранными 330 модулями можно передать его вторым аргументом скрипта, сразу после `matched`. Это запускает проверку контрольных сумм и повторную сборку доказательства. Для проверки графа после успешной полной сборки укажите путь из строки `Fresh output directory` в переменной `CHECK_OUT`. Команды выполняются из корня проекта.
+If you already have a directory containing all 330 compiled modules, pass its path as the second argument to the script, immediately after `matched`. The script verifies the checksums and rebuilds the proof. To replay the graph after a successful full build, set `CHECK_OUT` to the path printed on the `Fresh output directory` line. Run these commands from the project root.
 
 ```bash
 export CHECK_OUT="/path/to/completed/output"
@@ -95,4 +112,4 @@ source audit/env.sh
 lean -j1 --run audit/ReplayGraph.lean "$base/deps"
 ```
 
-Семь отдельных скриптов Python воспроизвели сохранённые результаты побайтно. Их роль ограничена вычислительными примерами. Формализация относится к теореме 1 и перечисленным вспомогательным результатам. Утверждения о полном прямом интеграле, одновременном сравнении произвольных спектральных окон и остальные результаты сопутствующей статьи требуют отдельной проверки.
+Seven separate Python scripts reproduced the saved outputs byte for byte. These checks cover computational examples only. The formalization covers Theorem 1 and the auxiliary results listed above. The claims about the full direct integral, simultaneous comparison of arbitrary spectral windows and the other results in the companion paper require separate verification.
